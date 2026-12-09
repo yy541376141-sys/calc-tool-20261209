@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="referrer" content="no-referrer">
 <title>梅宾地块卖房盘活测算工具 v7</title>
+<script>
+/* 防嵌入：只允许顶层窗口与 GitHub Pages 域内访问 */
+(function(){
+  try{
+    if(window.top!==window.self){
+      var ok=/^https:\/\/([a-z0-9-]+\.)*github\.io$/i.test(window.top.location.hostname);
+      if(!ok){window.top.location=window.self.location;}
+    }
+  }catch(e){/* 跨域无法读取顶层（已被嵌入他站）→ 弹回 */}
+})();
+</script>
 <style>
 :root{
   --bg:#eef1f5; --card:#fff; --line:#dfe4ea; --txt:#16202b; --sub:#5d6a78;
@@ -984,6 +997,19 @@ for(const [sid,mid] of Object.entries(MONTHLY)){
 document.querySelectorAll('input[type=number]').forEach(el=>el.addEventListener('change',recalc));
 document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',recalc));
 recalc();
+
+/* ================= 防爬取措施（不影响正常使用：选中文本、复制数字均保留） ================= */
+// 1) 屏蔽右键菜单
+document.addEventListener('contextmenu',e=>e.preventDefault());
+// 2) 屏蔽另存网页 / 查看源代码快捷键
+document.addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();}                                  // 另存
+  if((e.ctrlKey||e.metaKey)&&k==='u'){e.preventDefault();}                                  // 查看源
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(k==='i'||k==='j'||k==='c')){e.preventDefault();}  // DevTools
+  if(k==='f12'){e.preventDefault();}                                                        // DevTools
+});
+// 3) 拖拽/选择保护不开启——正常复制数字不受影响
 </script>
 </body>
 </html>
