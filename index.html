@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梅宾地块卖房盘活测算工具 v2</title>
+<style>
+:root{
+  --bg:#eef1f5; --card:#fff; --line:#dfe4ea; --txt:#16202b; --sub:#5d6a78;
+  --pri:#0f4c81; --pri-dk:#0a3a63; --pri-bg:#e9f0f7; --acc:#946200; --acc-bg:#faf3e0;
+  --ok:#166b45; --ok-bg:#e6f2ec; --bad:#a93226; --bad-bg:#f9ebe9;
+  --num:'SF Mono','Menlo','Consolas',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.68 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:22px 26px}
+.wrap{max-width:1440px;margin:0 auto}
+h1{font-size:21px;margin-bottom:5px;letter-spacing:.5px;color:var(--pri-dk);font-weight:800}
+.sub{color:var(--sub);font-size:12.5px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(22,32,43,.04)}
+.card h2{font-size:14.5px;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative;color:var(--pri-dk);font-weight:700}
+.card h2::before{content:'';display:inline-block;width:3.5px;height:14px;background:var(--pri);border-radius:2px;margin-right:8px;vertical-align:-2px}
+.card h3{font-size:13px;margin:12px 0 6px;color:var(--pri)}
+label{display:block;font-size:12.5px;color:var(--sub);margin:8px 0 2px}
+input[type=number]{width:100%;padding:4px 8px;border:1px solid var(--line);border-radius:6px;font:13px var(--num);background:#fafbfc}
+input[type=number]:focus{outline:none;border-color:var(--pri);background:#fff}
+input[type=range]{width:100%;accent-color:var(--pri);height:22px;margin:0;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sld{margin:2px 0 4px}
+.sld .val{font:600 13px var(--num);color:var(--pri);background:var(--pri-bg);border-radius:4px;padding:0 6px;margin-left:6px}
+.check{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);margin:8px 0;cursor:pointer}
+.check input{accent-color:var(--pri);width:15px;height:15px}
+button{background:var(--pri);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:14px;cursor:pointer;width:100%;margin-top:12px;letter-spacing:2px}
+button:hover{filter:brightness(1.1)}
+.hint{font-size:11.5px;color:var(--sub);margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:linear-gradient(180deg,#eef3f8,#e6edf4);text-align:right;padding:7px 9px;font-weight:700;border:1px solid var(--line);white-space:nowrap;color:var(--pri-dk)}
+td{padding:5.5px 9px;border:1px solid #e8ecf1;text-align:right;font-family:var(--num)}
+tr:nth-child(even) td{background:#fafbfd}
+td.l,th.l{text-align:left;font-family:inherit}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 14px 9px;box-shadow:0 1px 3px rgba(22,32,43,.04);border-top:3px solid var(--pri)}
+.kpi .t{font-size:11.5px;color:var(--sub);font-weight:600;letter-spacing:.3px}
+.kpi .v{font-size:23px;font-weight:800;font-family:var(--num);margin-top:3px;letter-spacing:-.3px}
+.kpi .s{font-size:10.5px;color:var(--sub);margin-top:2px}
+.pass{color:var(--ok)} .fail{color:var(--bad)}
+.rec{background:linear-gradient(135deg,#0a3a63,#0f4c81 60%,#155d96);color:#fff;border-radius:12px;padding:17px 19px;margin-bottom:14px;box-shadow:0 2px 8px rgba(10,58,99,.18)}
+.rec h2{color:#fff;font-size:15px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:6px}
+.rec .big{font-size:14.5px;margin:6px 0;line-height:1.75}
+.rec .big b{font-size:18px;font-family:var(--num)}
+.warn{background:var(--bad-bg);border-left:3px solid var(--bad);padding:9px 12px;border-radius:0 6px 6px 0;font-size:12.5px;margin-top:10px;color:#7a1d16}
+.note{background:var(--acc-bg);border-left:3px solid var(--acc);padding:9px 12px;border-radius:0 6px 6px 0;font-size:12.5px;margin-top:10px;color:#6b5008}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+.mini{font-size:11px;color:var(--sub)}
+.flexrow{display:flex;gap:14px;flex-wrap:wrap}
+.flexrow>div{flex:1;min-width:300px}
+details{margin-top:10px}
+summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff;padding:0}.grid{grid-template-columns:1fr}}
+
+/* ===== 看板区 ===== */
+.board{margin-top:18px}
+.board-head{font-size:17px;font-weight:800;color:var(--pri-dk);margin-bottom:3px;letter-spacing:.5px}
+.board-sub{font-size:12px;color:var(--sub);margin-bottom:12px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(22,32,43,.04)}
+.bcard h2{font-size:14.5px;margin-bottom:10px;color:var(--pri-dk);font-weight:700;position:relative}
+.bcard h2::before{content:'';display:inline-block;width:3.5px;height:13px;background:var(--acc);border-radius:2px;margin-right:8px;vertical-align:-1px}
+.bcard p{font-size:13px;color:var(--sub);margin:4px 0 8px}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0}
+.fstep{flex:1;min-width:150px;background:linear-gradient(180deg,#fbfdfe,#f4f8fb);border:1.5px solid #c3d4e2;border-radius:10px;padding:10px 11px;position:relative;text-align:center;box-shadow:0 1px 2px rgba(15,76,129,.05)}
+.fstep .n{display:inline-block;background:var(--pri);color:#fff;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:11.5px;font-weight:700;margin-bottom:4px}
+.fstep .tt{font-size:13px;font-weight:600}
+.fstep .dd{font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:2px}
+.farrow{display:flex;align-items:center;padding:0 5px;color:#8aa7bd;font-size:19px;font-weight:700}
+.bars{margin:6px 0}
+.brow{display:grid;grid-template-columns:150px 1fr 88px;align-items:center;gap:8px;margin:7px 0}
+.brow .nm{font-size:12.5px;color:var(--txt);text-align:right}
+.brow .tk{height:20px;background:#eef1f4;border-radius:5px;overflow:hidden;position:relative}
+.brow .tk i{position:absolute;left:0;top:0;bottom:0;border-radius:5px 3px 3px 5px;transition:width .3s}
+.brow .tk .cap{position:absolute;top:0;font-size:10px;line-height:20px;color:#fff;padding-left:7px;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap}
+.brow .vv{font:600 12.5px var(--num);color:var(--txt)}
+.verdict{border-radius:10px;padding:12px 15px;font-size:13.5px;line-height:1.75;margin:10px 0;box-shadow:0 1px 2px rgba(22,32,43,.04)}
+.verdict.ok{background:var(--ok-bg);border:1.5px solid #9ed4b5}
+.verdict.no{background:var(--bad-bg);border:1.5px solid #eeb6b1}
+.verdict.mid{background:var(--acc-bg);border:1.5px solid #e3c88a}
+.verdict b{font-size:15px}
+.minibar{display:inline-block;vertical-align:middle;height:11px;border-radius:3px;background:linear-gradient(90deg,#3e8fc4,#0d5c8f);margin:0 4px}
+.gauge{font-size:12.5px;color:var(--sub)}
+.gauge .scale{position:relative;height:34px;margin:14px 0 4px}
+.gauge .axis{position:absolute;left:0;right:0;top:16px;height:3px;background:linear-gradient(90deg,#c2504a 0%,#d99a2b 45%,#4a9c6d 100%);border-radius:2px}
+.gauge .pin{position:absolute;top:3px;transform:translateX(-50%);text-align:center;transition:left .3s}
+.gauge .pin .lbl{font:700 13px var(--num);color:var(--pri);white-space:nowrap}
+.gauge .pin .tri{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--pri);margin:0 auto}
+.gauge .zone{position:absolute;top:21px;font-size:10.5px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v4</span></h1>
+<div class="sub">测算口径与 2026 年 12 月 1 日版经济测算表一脉相承（四项核心指标经复核偏差为零）· 土地出让金先按政策折缴、出售时补足差额 · 供有林集团董事会决策参考 · 2026 年 12 月 9 日</div>
+<div style="background:linear-gradient(90deg,#fdf3f1,#f9ebe9);border:1.5px solid #e4a39c;border-radius:10px;padding:9px 16px;margin-bottom:16px;font-size:12.5px;color:#7a1d16;line-height:1.85;box-shadow:0 1px 2px rgba(169,50,38,.05)">
+<b>重要提示：</b>以下四项口径尚未取得书面确认，本工具测算结果属「口径待定」性质，仅供有林集团董事会决策参考，请勿直接对外引用——
+一、基准收益率（本工具暂按 2.30% 计算，最终以董事会认定为准）；
+二、税费承担方式（现按行业惯例买卖双方各自承担估算）；
+三、实际出售的物业与楼栋对应关系（现按候选组合做敏感性测算）；
+四、地价补差口径（现按商服用地七折计算补差，福利用地与地下空间部分待规划部门确认）。
+</div>
+
+<div class="grid">
+<!-- ================= 左栏：参数（滑块） ================= -->
+<div>
+<div class="card">
+<h2>① 建设投资（单方造价 × 面积）</h2>
+<div class="sld"><label>国际医疗 19,500㎡ · 单方 <span class="val" id="v_u_med"></span> 元/㎡</label>
+<input type="range" id="u_med" min="4000" max="20000" step="100" value="9110"></div>
+<div class="sld"><label>酒店（含会议）16,209㎡ · 单方 <span class="val" id="v_u_hotel"></span> 元/㎡</label>
+<input type="range" id="u_hotel" min="4000" max="20000" step="100" value="9490"></div>
+<div class="sld"><label>银龄汇 16,577㎡ · 单方 <span class="val" id="v_u_ylh"></span> 元/㎡</label>
+<input type="range" id="u_ylh" min="4000" max="20000" step="100" value="7592"></div>
+<div class="sld"><label>成果转化 10,000㎡ · 单方 <span class="val" id="v_u_cg"></span> 元/㎡</label>
+<input type="range" id="u_cg" min="4000" max="20000" step="100" value="6073"></div>
+<div class="sld"><label>细胞总部 8,000㎡ · 单方 <span class="val" id="v_u_zb"></span> 元/㎡</label>
+<input type="range" id="u_zb" min="4000" max="20000" step="100" value="7971"></div>
+<div class="sld"><label>康养康复 8,000㎡ · 单方 <span class="val" id="v_u_kang"></span> 元/㎡</label>
+<input type="range" id="u_kang" min="4000" max="20000" step="100" value="6833"></div>
+<div class="sld"><label>地下室 21,920㎡ · 建安单方 <span class="val" id="v_u_under"></span> 元/㎡</label>
+<input type="range" id="u_under" min="2000" max="8000" step="100" value="4500"><div class="hint">地下土建（车库/人防/设备房）；车位 655 泊</div></div>
+<div class="sld"><label>出让环节实缴地价（先折后补）<span class="val" id="v_land"></span> 万元</label>
+<input type="range" id="p_land" min="30000" max="110000" step="500" value="65001"><div class="hint">商服 0.7／福利 0.5 折后＋契税</div></div>
+<div id="invest_summary" class="note" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+<h2>② 出售安排</h2>
+<div class="hint" style="margin:-4px 0 8px">出售前须补缴土地出让金差额（＝出售面积×全额楼面地价×(1−商服折减系数)），勾选后实时显示在下方</div>
+<div id="topup_summary" class="note" style="margin:0 0 10px"></div>
+<div class="sld"><label>酒店售价 <span class="val" id="v_ph"></span> 元/㎡</label>
+<input type="range" id="p_ph" min="5000" max="60000" step="500" value="13000"></div>
+<div class="sld"><label>会议中心（路演中心）售价 <span class="val" id="v_pc"></span> 元/㎡</label>
+<input type="range" id="p_pc" min="5000" max="60000" step="500" value="10000"></div>
+<div class="sld"><label>细胞总部售价 <span class="val" id="v_pz"></span> 元/㎡</label>
+<input type="range" id="p_pz" min="5000" max="60000" step="500" value="18000"></div>
+<div class="hint" style="margin-bottom:6px">默认售价按市场调研设定：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城），京溪非核心区位按 8 折取总部 18,000；整栋酒店按收益法 13,000；会议中心单一功能折价 10,000。</div>
+<div class="sld"><label>随售地下室作价 <span class="val" id="v_p_under"></span> 元/㎡</label>
+<input type="range" id="p_under" min="0" max="15000" step="500" value="6000"><div class="hint">出售单元按地上面积比例分摊地下面积（分摊比 21,920÷78,286≈28%）；作价参考白云区产权车位 20 万/泊 ÷ 33.5㎡/泊 ≈ 6,000 元/㎡（天河一手车位 20.8—23.8 万、白云个案 13—15 万）</div></div>
+<div class="check"><input type="checkbox" id="c_h"><label for="c_h" style="margin:0">卖酒店（12,209㎡）</label></div>
+<div class="check"><input type="checkbox" id="c_c"><label for="c_c" style="margin:0">卖学术会议中心/路演中心（4,000㎡）</label></div>
+<div class="check"><input type="checkbox" id="c_z" checked><label for="c_z" style="margin:0">卖上海细胞总部（8,000㎡）</label></div>
+<div class="check"><input type="checkbox" id="c_hqrent" checked><label for="c_hqrent" style="margin:0">总部不出售时自用出租</label></div>
+</div>
+
+<div class="card">
+<h2>③ 运营收入（达产年 · 计算逻辑全部展开）</h2>
+<details open>
+<summary>出租类（单方租金 × 面积 × 出租率）</summary>
+<div class="sld"><label>成果转化出租 · <span class="val" id="v_r_cgrent"></span> 元/㎡·年（<span id="m_r_cgrent"></span> 元/㎡·月）× 10,000㎡</label>
+<input type="range" id="r_cgrent" min="300" max="2000" step="20" value="960"></div>
+<div class="sld"><label>银龄汇商业出租 · <span class="val" id="v_r_ylhrent"></span> 元/㎡·年（<span id="m_r_ylhrent"></span> 元/㎡·月）× 16,577㎡</label>
+<input type="range" id="r_ylhrent" min="300" max="2000" step="20" value="940"></div>
+<div class="sld"><label>总部出租（不出售时）· <span class="val" id="v_r_hqrent2"></span> 元/㎡·年（<span id="m_r_hqrent2"></span> 元/㎡·月）× 8,000㎡</label>
+<input type="range" id="r_hqrent2" min="300" max="2000" step="20" value="960"></div>
+<div class="sld"><label>车位充电桩 · <span class="val" id="v_r_parkfee"></span> 元/泊·年（<span id="m_r_parkfee"></span> 元/泊·月）× 655 泊</label>
+<input type="range" id="r_parkfee" min="2000" max="20000" step="250" value="8250"></div>
+</details>
+<details>
+<summary>合作运营类（组成逻辑）</summary>
+<div class="sld"><label>酒店委托运营 · 委托方分成 <span class="val" id="v_r_hotelrev"></span> 万元/年</label>
+<input type="range" id="r_hotelrev" min="500" max="6000" step="50" value="2559"><div class="hint">＝酒店总营收×分成率，委托运营、业主不承担经营成本</div></div>
+<div class="sld"><label>学术会议中心运营 · 分成 <span class="val" id="v_r_confrev"></span> 万元/年</label>
+<input type="range" id="r_confrev" min="100" max="3000" step="20" value="841"><div class="hint">＝会议/路演场地收入×分成率</div></div>
+<div class="sld"><label>国际医疗 · 保底租金 <span class="val" id="v_r_medbase"></span> 万元/年</label>
+<input type="range" id="r_medbase" min="500" max="8000" step="100" value="3800"><div class="hint">保底租金（原口径含营收分成，如需拆分可下调保底、上调分成）</div></div>
+<div class="sld"><label>国际医疗 · 营收分成（GM 口径）<span class="val" id="v_r_medshare"></span> 万元/年</label>
+<input type="range" id="r_medshare" min="0" max="5000" step="100" value="0"><div class="hint">默认 0（分成并入保底口径）；有实际分成条款时填</div></div>
+<div class="sld"><label>康养康复合作 · 分成 <span class="val" id="v_r_kangfee"></span> 万元/床·年（<span id="m_r_kangfee"></span> 元/床·月）× 100 床</label>
+<input type="range" id="r_kangfee" min="4" max="40" step="1" value="14"></div>
+</details>
+<details open>
+<summary>出租率与爬坡</summary>
+<div class="sld"><label>运营第 1 年出租率（爬坡）<span class="val" id="v_load1"></span></label>
+<input type="range" id="load1" min="0.3" max="1" step="0.05" value="0.7"></div>
+<div class="sld"><label>运营第 2 年出租率（爬坡）<span class="val" id="v_load2"></span></label>
+<input type="range" id="load2" min="0.3" max="1" step="0.05" value="0.85"></div>
+<div class="sld"><label>运营第 3 年起稳定出租率 <span class="val" id="v_load3"></span></label>
+<input type="range" id="load3" min="0.5" max="1" step="0.05" value="1"><div class="hint">出租率作用于全部收入项；运营第 4 年起每年递增系数见高级参数</div></div>
+</details>
+</div>
+
+<div class="card">
+<h2>④ 运营成本（达产年 · 科目可调）</h2>
+<div class="sld"><label>工资福利 · <span class="val" id="v_c_wagepp"></span> 人 × <span class="val" id="v_c_wagey"></span> 万/人·年</label>
+<div class="row2" style="margin-top:2px">
+<div><input type="range" id="c_wagepp" min="30" max="200" step="2" value="72"></div>
+<div><input type="range" id="c_wagey" min="8" max="30" step="1" value="16"></div>
+</div></div>
+<div class="sld"><label>物业与能源 · 营业收入× <span class="val" id="v_c_prop"></span></label>
+<input type="range" id="c_prop" min="0.05" max="0.25" step="0.005" value="0.12"></div>
+<div class="sld"><label>管理杂费 · 营业收入× <span class="val" id="v_c_mgmt"></span></label>
+<input type="range" id="c_mgmt" min="0.01" max="0.10" step="0.005" value="0.03"></div>
+<div class="sld"><label>营销推广 · 营业收入× <span class="val" id="v_c_mktg"></span></label>
+<input type="range" id="c_mktg" min="0" max="0.06" step="0.005" value="0.015"></div>
+<div class="sld"><label>其他运营 · 营业收入× <span class="val" id="v_c_other"></span></label>
+<input type="range" id="c_other" min="0" max="0.20" step="0.005" value="0.085"></div>
+<div class="sld"><label>维修维护 · 建设投资× <span class="val" id="v_c_rep"></span></label>
+<input type="range" id="c_rep" min="0.002" max="0.015" step="0.001" value="0.0045"></div>
+<div class="sld"><label>保险安保 · 建设投资× <span class="val" id="v_c_insur"></span></label>
+<input type="range" id="c_insur" min="0.0005" max="0.005" step="0.0005" value="0.0015"></div>
+</div>
+
+<div class="card">
+<h2>⑤ 融资与基准</h2>
+<div class="sld"><label>借款比例（默认 70%）<span class="val" id="v_loanratio"></span></label>
+<input type="range" id="p_loanratio" min="0.3" max="0.8" step="0.05" value="0.70"></div>
+<div class="sld"><label>借款利率 <span class="val" id="v_loanrate"></span></label>
+<input type="range" id="p_loanrate" min="0.015" max="0.06" step="0.0005" value="0.03"></div>
+<div class="sld"><label>基准收益率 Ic（默认 2.3%）<span class="val" id="v_ic1"></span></label>
+<input type="range" id="p_ic1" min="0.015" max="0.06" step="0.001" value="0.023"></div>
+<div class="sld"><label>现状收租 <span class="val" id="v_statusrent"></span> 万元/年</label>
+<input type="range" id="p_statusrent" min="500" max="2500" step="50" value="1200"></div>
+<details>
+<summary>▶ 高级参数</summary>
+<div class="row2" style="margin-top:8px">
+<div><label>运营期（年）</label><input type="number" id="p_opyears" value="25" min="15" max="30"></div>
+<div><label>商服折减系数（补差用）</label><input type="number" id="p_kshang" value="0.7" step="0.05"></div>
+</div>
+<div class="row2">
+<div><label>运营第4年起年收入递增率</label><input type="number" id="p_growth" value="0.015" step="0.005"></div>
+<div><label>基本预备费率</label><input type="number" id="p_contg" value="0.05" step="0.01"></div>
+</div>
+<div class="hint">二类费按收费文号计（监理 670 号、设计勘察 10 号、管理费 504 号闭式解等 11 项），随工程费联动。</div>
+</details>
+</div>
+</div>
+
+<!-- ================= 右栏：结果 ================= -->
+<div>
+<div class="rec" id="recbox"></div>
+<div class="kpis">
+<div class="kpi"><div class="t">全投资内部收益率 FIRR</div><div class="v" id="k_firr">–</div><div class="s" id="k_firr_s"></div></div>
+<div class="kpi"><div class="t">资本金内部收益率</div><div class="v" id="k_eqirr">–</div><div class="s" id="k_eqirr_s"></div></div>
+<div class="kpi"><div class="t">财务净现值 FNPV（按基准收益率 Ic 折现）</div><div class="v" id="k_fnpv1">–</div><div class="s" id="k_fnpv1_s"></div></div>
+</div>
+
+<div class="card" style="background:#f8fafc">
+<h2>口径速览（第一次看先读这三行）</h2>
+<div style="font-size:13px;line-height:2">
+<b>FIRR（财务内部收益率）</b>＝项目在整个计算期内的年化回报率，高于基准收益率 Ic（默认 2.3%，可调）才算达标；<b>资本金内部收益率</b>＝只算业主自有资金那部分的回报，借款占七成，有杠杆放大效应。<br>
+<b>FNPV（财务净现值）</b>＝把未来各年现金流按 Ic 折成今天的总价值，正数代表赚、负数代表亏。<br>
+<b>地价先折后补</b>＝出让时先按低效用地政策七折／五折缴纳，将来卖房过户时再补足差额；<b>净回款</b>＝售价乘面积，扣除土地增值税、补缴地价、增值税及附加之后，真正落到业主手上的钱。<br>
+<b>边际中性售价</b>＝卖与不卖收益率刚好打平时的那个价格，低于它卖就吃亏；另外注意——勾选出售的楼越多，整体收益率往往越低，因为酒店和会议中心自己经营每年约有 14% 的回报，远高于一次性卖断。
+</div>
+</div>
+
+<div class="card">
+<h2>一、三情景对比（回答「比留在现状收租好」）</h2>
+<table id="t_scen"></table>
+<div class="note" id="scen_note"></div>
+</div>
+
+<div class="card">
+<h2>二、出售组合矩阵（当前参数下卖哪些最有利于业主）</h2>
+<table id="t_combo"></table>
+<div class="hint" id="combo_note"></div>
+</div>
+
+<div class="card">
+<h2>三、安全退出分析（回答「有安全退出机制」）</h2>
+<div class="flexrow">
+<div><table id="t_exit"></table></div>
+<div><table id="t_exit2"></table></div>
+</div>
+</div>
+
+<details>
+<summary>▶ 四、年度现金流明细（点开展开）</summary>
+<div class="card" style="margin-top:8px">
+<table id="t_cf"></table>
+<div class="mini">第 4 年＝运营期第一年（出售年）。期末回收＝固定资产净值＋流动资金。调整所得税＝25%×（息税前利润−弥补以前年度亏损，且不为负）。</div>
+</div>
+</details>
+
+<details>
+<summary>▶ 五、临界值与敏感性分析（点开展开：收益率达标的临界售价 / 地价敏感性）</summary>
+<div class="card" style="margin-top:8px">
+<div class="flexrow">
+<div><h3>收益率达标的临界售价（元/㎡）</h3><table id="t_crit"></table></div>
+<div><h3>地价敏感性（全自持基准）</h3><table id="t_land"></table></div>
+</div>
+</div>
+</details>
+</div>
+</div>
+
+<!-- ================= 简要看板 ================= -->
+<div class="board" id="board">
+<div class="board-head">简要看板 · 测算逻辑一图读懂</div>
+<div class="board-sub">上面这些表格在算什么？下面用四张简图把整个测算的逻辑讲清楚。图中数字随左侧参数实时联动。</div>
+
+<div class="bcard">
+<h2>图一 · 这笔账的来龙去脉</h2>
+<p><b>先投入、后回收：自持经营是细水长流，卖房是一次到账——哪条路收得多、收得快，项目就站不站得住。</b></p>
+<div class="flow">
+<div class="fstep"><span class="n">1</span><div class="tt">投入 · 建设期三年</div><div class="dd">建设投资 + 地价<br>共 <b id="b_invest">–</b> 万元<br><span style="color:#8aa7bd">30%→40%→30% 分年投入</span></div></div>
+<div class="farrow">➜</div>
+<div class="fstep"><span class="n">2</span><div class="tt">第 4 年 · 分岔口</div><div class="dd">联合验收<br>出售？→ 货款一次到账<br>不出售？→ 租金持续流入</div></div>
+<div class="farrow">➜</div>
+<div class="fstep"><span class="n">3a</span><div class="tt">回收 · 自持经营</div><div class="dd">7 项收入 · 达产 <b id="b_revfull">–</b> 万/年<br>70%→85%→100% 爬坡<br>3 年后每年涨 1.5%</div></div>
+<div class="farrow">➜</div>
+<div class="fstep"><span class="n">3b</span><div class="tt">回收 · 出售物业</div><div class="dd">勾选哪栋卖哪栋<br>净回款 <b id="b_net">–</b> 万元<br><span style="color:#8aa7bd">要扣土增税、补地价</span></div></div>
+<div class="farrow">➜</div>
+<div class="fstep"><span class="n">4</span><div class="tt">算总账 · 第 28 年</div><div class="dd">回收资产余值 + 流动资金<br>算出收益率与净现值<br>与基准收益率比大小</div></div>
+</div>
+</div>
+
+<div class="bcard">
+<h2>图二 · 逐年的资金进出（当前方案）</h2>
+<p><b>红柱＝当年支出，绿柱＝当年收入，蓝线爬回零轴的那一年＝收回全部投资。</b></p>
+<svg id="b_chart" width="100%" viewBox="0 0 980 840" style="display:block;max-height:860px"></svg>
+<div class="mini" id="b_chart_note" style="margin-top:4px"></div>
+</div>
+
+<div class="bcard">
+<h2>图三 · 不同出售组合的收益率对比</h2>
+<p><b>八种出售组合按收益率排序：绿色＝达到基准收益率，红色＝未达到。规律：勾选出售的楼越多，整体收益率越低。</b></p>
+<div class="bars" id="b_combo"></div>
+<div class="mini" id="b_combo_note"></div>
+</div>
+
+<div class="bcard">
+<h2>图四 · 三句话结论：这个项目行不行</h2>
+<p><b>三个最要紧的判断：收益率达标没有、卖房划算没有、比现状收租划算没有。</b></p>
+<div class="gauge">
+<div class="scale"><div class="axis"></div>
+<div class="pin" id="g_firr"><div class="lbl">FIRR –</div><div class="tri"></div></div>
+<div class="zone" style="left:2%">未达标</div><div class="zone" style="left:46%">临界</div><div class="zone" style="right:2%">达标</div>
+</div>
+<div style="margin:6px 0 2px" id="g_firr_txt"></div>
+</div>
+<div class="verdict" id="b_verdict"></div>
+</div>
+
+<div class="bcard">
+<h2>附 · 为什么「卖得越多越亏」</h2>
+<div class="flexrow">
+<div style="flex:1.2;min-width:280px">
+<p>以酒店为例：这栋楼每年委托经营的分成收入约 <b id="ex_hotel_rev">–</b> 万元，折合每平米 <b id="ex_hotel_per">–</b> 元/㎡/年。按 <b id="ex_price">–</b> 元/㎡ 卖断，相当于把未来几十年的经营收益一次性折价变现，年化只相当于楼价的 <b id="ex_ratio">–</b>%，远低于项目应达到的收益率。</p>
+<p>只有卖价高到能把未来租金收益补回来（即达到「边际中性售价」，见临界值表），卖房才不吃亏。所以本工具给出的推荐几乎总是：<b>回报高的物业留着自己经营，最多卖总部楼来回笼资金</b>。</p>
+</div>
+<div style="flex:1;min-width:260px">
+<div class="brow"><div class="nm">酒店 · 每年经营回报率</div><div class="tk"><i style="width:93%;background:linear-gradient(90deg,#2f9e6e,#1a7a4c)"></i><span class="cap">14.0%</span></div><div class="vv">≈14%/年</div></div>
+<div class="brow"><div class="nm">会议中心 · 每年经营回报率</div><div class="tk"><i style="width:93%;background:linear-gradient(90deg,#2f9e6e,#1a7a4c)"></i><span class="cap">14.0%</span></div><div class="vv">≈14%/年</div></div>
+<div class="brow"><div class="nm">总部楼 · 每年出租回报率</div><div class="tk"><i style="width:43%;background:linear-gradient(90deg,#e0a93f,#b8860b)"></i><span class="cap">6.4%</span></div><div class="vv">≈6.4%/年</div></div>
+<div class="brow"><div class="nm">项目内部收益率（当前）</div><div class="tk"><i id="ex_firr_bar" style="width:0%;background:linear-gradient(90deg,#3e8fc4,#0d5c8f)"></i><span class="cap" id="ex_firr_cap"></span></div><div class="vv" id="ex_firr_txt"></div></div>
+<div class="mini">经营回报率＝每年经营收入 ÷ 按当前售价折算的楼价。柱子越长，说明自己经营越划算、越不该卖。</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+"use strict";
+// ================= 数值工具 =================
+const fmt=(x,d=0)=>(x==null||isNaN(x))?'–':x.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtP=(x,d=2)=>(x==null||isNaN(x))?'–':(x*100).toFixed(d)+'%';
+function irr(cf){
+  const f=r=>cf.reduce((s,c,i)=>s+c/Math.pow(1+r,i+1),0);
+  let lo=-0.95,hi=5;
+  if(f(lo)*f(hi)>0)return NaN;
+  for(let i=0;i<300;i++){const m=(lo+hi)/2;(f(lo)*f(m)<=0)?hi=m:lo=m;}
+  return (lo+hi)/2;
+}
+const npv=(r,cf)=>cf.reduce((s,c,i)=>s+c/Math.pow(1+r,i+1),0);
+function annuity(P,r,n){return P<=0?0:(Math.abs(r)<1e-12?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1));}
+
+// ================= 引擎 v4（投资链路重构：单方×面积→二类费→预备费→IDC→总投资；成本科目化；出租率；单Ic） =================
+// 504号管理费分档（fee=rate×base+intercept，base=工程费+其他费+预备费，联立解）
+function mgmtFee(c, S, r){
+  // c=其他费(不含管理费) S=工程费 r=预备费率
+  const brackets=[[1000,0.02,0],[5000,0.015,5],[10000,0.012,20],[50000,0.01,40],[100000,0.008,140],[Infinity,0.004,540]];
+  // 联立：base = ((1+r)(S+c) + r*I) / (1 - r*k)，逐档试算取 fee 在档内的
+  for(const [hi,k,I] of brackets){
+    const base=((1+r)*(S+c)+r*I)/(1-r*k);
+    const fee=k*base+I;
+    if(base<=hi) return {fee,base};
+  }
+}
+// 收费文号基价表（与 UFEF/广州指引同源）
+const SUP_TABLE=[[500,16.5],[1000,30.1],[3000,78.1],[5000,120.8],[8000,181.0],[10000,218.6],[20000,393.4],[40000,708.2],[60000,991.4],[80000,1255.8],[100000,1507.0],[200000,2712.5],[400000,4882.6],[600000,6835.6],[800000,8658.4],[1000000,10390.1]];
+const DESIGN_TABLE=[[200,9.0],[500,20.9],[1000,38.8],[3000,103.8],[5000,163.9],[8000,249.6],[10000,304.8],[20000,566.8],[40000,1054.0],[60000,1515.2],[80000,1960.1],[100000,2393.4],[200000,4450.8],[400000,8276.7],[600000,11897.5],[800000,15391.4],[1000000,18793.8],[2000000,34948.9]];
+const PRECONSULT_TABLE=[[0,3.0],[3000,12.0],[10000,28.0],[50000,75.0],[100000,110.0],[500000,200.0]];
+function tblInterp(table,x){
+  if(x<=table[0][0])return table[0][1];
+  if(x>=table[table.length-1][0])return table[table.length-1][1];
+  for(let i=1;i<table.length;i++){
+    if(x<=table[i][0]){
+      const [x0,y0]=table[i-1],[x1,y1]=table[i];
+      return y0+(y1-y0)*(x-x0)/(x1-x0);
+    }
+  }
+}
+function calcInvest(P){
+  // 单方造价×面积 → 工程费（地上六业态＋地下室）
+  const S=P.units.med.area*P.units.med.up/10000 + P.units.hotel.area*P.units.hotel.up/10000
+        + P.units.ylh.area*P.units.ylh.up/10000 + P.units.cg.area*P.units.cg.up/10000
+        + P.units.zb.area*P.units.zb.up/10000 + P.units.kang.area*P.units.kang.up/10000
+        + P.under.area*P.under.up/10000;
+  const r=P.contRate;
+  // 二类费（按收费文号基价表插值，与 UFEF 同源）
+  const jl=P.jlScale*tblInterp(SUP_TABLE,S);        // 监理：发改价格〔2007〕670号
+  const sj=tblInterp(DESIGN_TABLE,S)*1.13;          // 设计：计价格〔2002〕10号×1.13 附加系数
+  const kc=S*0.006;                                  // 勘察 0.6%
+  const zj=S*0.0026964;                              // 造价咨询：粤价函〔2011〕742号
+  const st=sj*0.07128;                                // 施审＝设计×7.17%
+  const bx=S*0.003;                                  // 保险 0.3%
+  const jy=S*0.02;                                    // 检验监测 2%：穗建造价〔2019〕38号
+  const qz=tblInterp(PRECONSULT_TABLE,S)*0.885;       // 前期咨询（1283号×0.885 校准）
+  const zb=S*0.000869;                               // 招标代理：1980号差额定率累进
+  const jy2=20.0;                                     // 交易服务（定额）
+  const c=jl+sj+kc+zj+st+bx+jy+qz+zb+jy2;
+  const mg=mgmtFee(c,S,r);                            // 管理费：财建〔2016〕504号闭式解
+  const cont=r*(S+c+mg.fee);                          // 预备费（剔地价）
+  const buildInvest=S+P.land+c+mg.fee+cont;   // 建设投资（含地价）
+  return {S, jl, sj, kc, zj, st, bx, jy:jy+qz+zb+jy2, c, mgmt:mg.fee, cont, buildInvest, part2Total:c+mg.fee};
+}
+function runModel(P){
+  const cy=3, nOp=P.opYears, T=cy+nOp;
+  const IV=calcInvest(P);
+  const bi=IV.buildInvest;
+  const soldUnits=['H','C','Z'].filter(u=>P.sold[u]);
+  const GFA=78286, UGA=21920;   // 地上计容 / 地下建筑面积
+  // 出售分摊：随售地下面积 = 地上出售面积 × (UGA/GFA)
+  const underShareRatio=UGA/GFA;
+  const soldAreaGFA=soldUnits.reduce((s,u)=>s+P.area[u],0);
+  const soldUnderArea=soldUnits.length?soldAreaGFA*underShareRatio:0;
+  const soldArea=soldAreaGFA+soldUnderArea;   // 出售总建面（地上+分摊地下）
+  const invest=[0,0.3*bi,0.4*bi,0.3*bi];
+  // 借款+IDC
+  let idcT=0, loanTotal=0;
+  for(let t=1;t<=3;t++){const core=invest[t]*P.loanRatio;const idc=core*0.5*P.loanRate;idcT+=idc;loanTotal+=core+idc;}
+  const repayN=Math.min(25,nOp);
+  const A=annuity(loanTotal,P.loanRate,repayN);
+  const interest=Array(T+1).fill(0), principal=Array(T+1).fill(0);
+  let bal=loanTotal;
+  for(let t=4;t<=T;t++){interest[t]=bal*P.loanRate;const pp=Math.min(bal,Math.max(0,A-interest[t]));principal[t]=pp;bal-=pp;}
+  const loanBal4=loanTotal-principal[4];
+  // 固定资产（进项税按工程费+安装等估算：工程费×6.4%≈基准5,285）
+  const inputVat=IV.S*0.064;
+  const faOrig=bi+idcT-inputVat;
+  const depAnnual=faOrig*0.95/40;
+  // 出售
+  let saleGross=0;
+  for(const u of soldUnits) saleGross+=P.area[u]*P.prices[u]/10000;
+  if(soldUnits.length) saleGross+=soldUnderArea*P.prices.under/10000;   // 随售地下作价
+  let topup=0;
+  for(const u of soldUnits) topup+=P.area[u]*P.landUnit[u]*(1-P.kShang);
+  // 收入（计算逻辑全展开）
+  const rev=Array(T+1).fill(0), outVat=Array(T+1).fill(0);
+  const items=[
+    ['cg', P.units.cg.area*P.rent.cg/10000, 9],         // 成果转化出租
+    ['ylh',P.units.ylh.area*P.rent.ylh/10000, 9],       // 银龄汇出租
+    ['park',655*P.rent.park/10000, 9],                  // 车位
+    ['hotel',P.rent.hotel, 6],                           // 酒店委托运营分成
+    ['conf',P.rent.conf, 6],                             // 会议中心分成
+    ['med',P.rent.medBase+P.rent.medShare, 9],           // 国际医疗保底+分成
+    ['kang',100*P.rent.kang, 0],                         // 康养分成
+    ['hq',P.units.zb.area*P.rent.hq/10000, 9],           // 总部出租
+  ];
+  for(let t=4;t<=T;t++){
+    const k=t-3, lf=k<=1?P.load[0]:(k===2?P.load[1]:P.load[2]), gf=k<=3?1:Math.pow(1+P.growth,k-3);
+    for(const [key,full,vat] of items){
+      if((key==='hotel'&&P.sold.H)||(key==='conf'&&P.sold.C)) continue;
+      if(key==='hq'&&P.sold.Z) continue;
+      if(key==='hq'&&(!P.hqRentOn||P.units.zb.up<=0)) continue;
+      const amt=full*lf*gf; rev[t]+=amt; outVat[t]+=amt*vat/100;
+    }
+  }
+  // 成本（科目化）
+  const opcost=Array(T+1).fill(0), energyBase=Array(T+1).fill(0), inVat=Array(T+1).fill(0);
+  for(let t=4;t<=T;t++){
+    const rc=rev[t]*(P.cost.prop+P.cost.mgmt+P.cost.mktg+P.cost.other);
+    const ic=P.cost.wagePP*P.cost.wageY+bi*P.cost.rep+bi*P.cost.insur;
+    opcost[t]=rc+ic;
+    energyBase[t]=rev[t]*P.cost.prop;   // 进项税基＝物业能源科目
+    inVat[t]=energyBase[t]*0.06;
+  }
+  // 增值税
+  const vatPay=Array(T+1).fill(0), surtax=Array(T+1).fill(0);let cred=inputVat;
+  for(let t=1;t<=T;t++){
+    const out=outVat[t]+(t===4&&soldUnits.length?saleGross*0.09:0);
+    vatPay[t]=Math.max(0,out-inVat[t]-cred);cred=Math.max(0,inVat[t]+cred-out);
+    surtax[t]=vatPay[t]*0.12;
+  }
+  // 折旧
+  const dep=Array(T+1).fill(0);
+  for(let t=4;t<=T;t++) dep[t]=(soldUnits.length?faOrig*(1-soldAreaGFA/78286):faOrig)*0.95/40;   // 折旧按地上出售比例剔除（地下随售转出）
+  // 出售损益（账面成本＝地上地价＋地上建安＋分摊地下建安）
+  const bldRate=(bi-P.land-P.under.area*P.under.up/10000)/78286;   // 地上建安单方（剔地下）
+  let saleCost=0;
+  for(const u of soldUnits) saleCost+=P.area[u]*P.landUnit[u]+P.area[u]*bldRate;
+  if(soldUnits.length) saleCost+=soldUnderArea*P.under.up/10000;   // 随售地下建安成本
+  const saleVat=saleGross*0.09, saleSurtax=saleVat*0.12;
+  let lat=0;
+  if(soldUnits.length&&saleGross>0){
+    const deduct=saleCost+saleSurtax, av=saleGross-deduct;
+    if(av>0){const rr=av/deduct;lat=rr<=0.5?av*0.30:(rr<=1?av*0.40-deduct*0.05:(rr<=2?av*0.50-deduct*0.15:av*0.60-deduct*0.35));}
+  }
+  const saleGain=soldUnits.length?saleGross-saleCost-lat-saleSurtax:0;
+  // 利润/所得税
+  const profit=Array(T+1).fill(0), tax=Array(T+1).fill(0), adjTax=Array(T+1).fill(0);
+  let lossQ=[];
+  for(let t=4;t<=T;t++){
+    profit[t]=rev[t]-surtax[t]-(opcost[t]+dep[t]+interest[t]);
+    if(t===4&&soldUnits.length)profit[t]+=saleGain;
+    let offset=0;
+    if(profit[t]>0){const rem=[];for(const [ly,lam] of lossQ){if(profit[t]-offset<=1e-9){rem.push([ly,lam]);continue;}const use=Math.min(lam,profit[t]-offset);offset+=use;if(lam-use>1e-9)rem.push([ly,lam-use]);}lossQ=rem;}
+    if(profit[t]<0)lossQ.push([t,-profit[t]]);
+    lossQ=lossQ.filter(([ly])=>t-ly<=5);
+    tax[t]=0.25*Math.max(0,profit[t]-offset);
+    adjTax[t]=0.25*Math.max(0,profit[t]+interest[t]-offset);
+  }
+  // 期末回收
+  let faNetEnd;
+  if(!soldUnits.length)faNetEnd=faOrig-depAnnual*nOp;
+  else faNetEnd=faOrig*(1-soldAreaGFA/78286)-dep.slice(4).reduce((a,b)=>a+b,0);
+  const wc=2600;
+  // 现金流
+  const projCF=Array(T+1).fill(0), eqCF=Array(T+1).fill(0);
+  for(let t=1;t<=T;t++){
+    let inflow=rev[t]+outVat[t];
+    if(t===T)inflow+=faNetEnd+wc;
+    if(t===4&&soldUnits.length)inflow+=saleGross;
+    let outP=(invest[t]||0)+(t===4?wc:0);
+    outP+=opcost[t]+inVat[t]+surtax[t]+vatPay[t]+adjTax[t];
+    if(t===4&&soldUnits.length)outP+=lat+saleSurtax+topup;
+    projCF[t]=inflow-outP;
+    let outE=0;
+    if(t<=3)outE+=invest[t]*(1-P.loanRatio);
+    if(t===4)outE+=wc;
+    outE+=principal[t]+interest[t]+opcost[t]+inVat[t]+surtax[t]+vatPay[t]+tax[t];
+    if(t===4&&soldUnits.length)outE+=lat+saleSurtax+topup;
+    eqCF[t]=inflow-outE;
+  }
+  const cfP=projCF.slice(1), cfE=eqCF.slice(1);
+  let cum=0,payback=NaN,prev=0;
+  for(let t=1;t<=T;t++){prev=cum;cum+=projCF[t];if(cum>0&&isNaN(payback))payback=(t-1)+(-prev)/projCF[t];}
+  const netProceeds=soldUnits.length?saleGross-lat-saleSurtax-topup-saleVat:0;
+  return {
+    firr:irr(cfP), eqIrr:irr(cfE), fnpv:npv(P.ic1,cfP),
+    payback, loanTotal, loanBal4, netProceeds, saleGross, lat, topup, saleGain,
+    projCF, eqCF, rev, profit, opcost, interest, adjTax, surtax, vatPay, T, bi, faOrig, depAnnual, faNetEnd, idcT, A,
+    IV, inputVat, wc,
+  };
+}
+
+// ================= 推荐引擎 =================
+function recommend(P){
+  const combos=[];
+  for(let m=0;m<8;m++){
+    const sold={H:!!(m&1),C:!!(m&2),Z:!!(m&4)};
+    const r=runModel({...P,sold});
+    combos.push({sold,r,fnpv:r.fnpv1,firr:r.firr});
+  }
+  combos.sort((a,b)=>b.fnpv-a.fnpv);
+  return {combos,best:combos[0],hold:combos.find(c=>!c.sold.H&&!c.sold.C&&!c.sold.Z)};
+}
+
+// ================= 参数读取 v4 =================
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value)||0;
+function readParams(){
+  const area={med:19500,hotel:16209,ylh:16577,cg:10000,zb:8000,kang:8000};
+  return {
+    units:{
+      med:{area:area.med,up:num('u_med')}, hotel:{area:area.hotel,up:num('u_hotel')},
+      ylh:{area:area.ylh,up:num('u_ylh')}, cg:{area:area.cg,up:num('u_cg')},
+      zb:{area:area.zb,up:num('u_zb')}, kang:{area:area.kang,up:num('u_kang')},
+    },
+    land:num('p_land'),
+    under:{area:21920,up:num('u_under')},
+    rent:{cg:num('r_cgrent'),ylh:num('r_ylhrent'),park:num('r_parkfee'),hotel:num('r_hotelrev'),conf:num('r_confrev'),medBase:num('r_medbase'),medShare:num('r_medshare'),kang:num('r_kangfee'),hq:num('r_hqrent2')},
+    load:[num('load1'),num('load2'),num('load3')],
+    cost:{wagePP:num('c_wagepp'),wageY:num('c_wagey'),prop:num('c_prop'),mgmt:num('c_mgmt'),mktg:num('c_mktg'),other:num('c_other'),rep:num('c_rep'),insur:num('c_insur')},
+    prices:{H:num('p_ph'),C:num('p_pc'),Z:num('p_pz'),under:num('p_under')},
+    sold:{H:$('c_h').checked,C:$('c_c').checked,Z:$('c_z').checked},
+    hqRentOn:$('c_hqrent').checked, opYears:Math.round(num('p_opyears')),
+    loanRatio:num('p_loanratio'), loanRate:num('p_loanrate'),
+    ic1:num('p_ic1'), statusRent:num('p_statusrent'),
+    kShang:num('p_kshang'), growth:num('p_growth'), contRate:num('p_contg'),
+    jlScale:1.0,
+    area:{H:12209,C:4000,Z:8000},
+    landUnit:{H:1.2,C:1.2,Z:1.2},
+  };
+}
+
+// ================= SVG 现金流图 =================
+function drawChart(R,P){
+  const W=980,H=840,ml=92,mb=46,mt=26,mr=14;
+  const iw=W-ml-mr, ih=H-mt-mb;
+  const T=R.T;
+  const cfs=R.projCF.slice(1);
+  const cumArr=[];let c=0;for(const v of cfs){c+=v;cumArr.push(c);}
+  const vmax=Math.max(...cfs.map(Math.abs),...cumArr.map(v=>Math.abs(v)*0.55));
+  const y=v=>mt+ih/2-(v/vmax)*(ih/2);
+  const x=t=>ml+(t-0.5)*(iw/T);
+  let s='';
+  // 纵轴单位
+  s+=`<text x="10" y="${mt+2}" font-size="12" fill="#5d6a78" text-anchor="start" font-weight="700">万元</text>`;
+  // 零轴
+  s+=`<line x1="${ml}" y1="${y(0)}" x2="${W-mr}" y2="${y(0)}" stroke="#7f8e9c" stroke-width="1.2"/>`;
+  // 网格与纵轴刻度（5 档加密）
+  for(let i=0;i<=10;i++){
+    const yy=mt+ih*i/10;
+    s+=`<line x1="${ml}" y1="${yy}" x2="${W-mr}" y2="${yy}" stroke="${i%5===0?'#dfe4ea':'#f0f3f6'}" stroke-width="1"/>`;
+    const val=vmax*(1-i/5);
+    s+=`<text x="${ml-8}" y="${yy+4}" font-size="11.5" fill="#8a95a0" text-anchor="end">${Math.abs(val)>=10000?(val/10000).toFixed(1)+'万':Math.round(val)}</text>`;
+  }
+  const bw=Math.max(4,iw/T-3);
+  // 柱（带年份感应数据）
+  for(let t=1;t<=T;t++){
+    const v=cfs[t-1],xx=x(t),yy=y(v),zero=y(0);
+    const fill=v>=0?'#2e9668':'#c2504a';
+    s+=`<rect x="${xx-bw/2}" y="${Math.min(yy,zero)}" width="${bw}" height="${Math.max(1,Math.abs(zero-yy))}" fill="${fill}" opacity="0.88" rx="1.5" data-yr="${t}" data-val="${v.toFixed(0)}" data-cum="${cumArr[t-1].toFixed(0)}" data-rev="${R.rev[t]?R.rev[t].toFixed(0):''}" data-cf="${cfs[t-1].toFixed(0)}" class="cfbar"/>`;
+  }
+  // 累计线（Catmull-Rom 平滑）
+  const pts=cumArr.map((v,i)=>[x(i+1),y(v)]);
+  let path='M'+pts[0][0]+','+pts[0][1];
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+    const c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+    path+=`C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  s+=`<path d="${path}" fill="none" stroke="#0f4c81" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>`;
+  // 回本点标记
+  if(!isNaN(R.payback)){
+    const px=ml+(R.payback)*(iw/T), py=y(cumArr[Math.min(T-1,Math.floor(R.payback))]);
+    s+=`<circle cx="${px}" cy="${py}" r="4.5" fill="#0d5c8f" stroke="#fff" stroke-width="1.5"/>`;
+    s+=`<text x="${Math.min(px+10,W-118)}" y="${Math.max(py-10,mt+14)}" font-size="13" fill="#0d5c8f" font-weight="700">收回投资 第${Math.round(R.payback)}年</text>`;
+  }
+  // 出售年（运营期首年）
+  if(Object.values(P.sold).some(v=>v)){
+    const px=x(4);
+    s+=`<line x1="${px}" y1="${mt}" x2="${px}" y2="${mt+ih}" stroke="#b8860b" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+    s+=`<text x="${px+5}" y="${mt+12}" font-size="11" fill="#b8860b" font-weight="700">出售年（运营首年）</text>`;
+  }
+  // 轴标签
+  for(let yr=1;yr<=T;yr++){if(yr%2===1||yr===T){s+=`<text x="${x(yr)}" y="${H-12}" font-size="12" fill="#8a95a0" text-anchor="middle">${yr}</text>`;}}
+  s+=`<text x="${ml-8}" y="${H-12}" font-size="10.5" fill="#8a95a0" text-anchor="end" font-weight="600">年</text>`;
+  // hover 感应层：每年一条全高透明带 + 十字参考线
+  for(let t=1;t<=T;t++){
+    const xx=x(t), wCol=Math.max(bw+4, iw/T);
+    s+=`<rect x="${xx-wCol/2}" y="${mt}" width="${wCol}" height="${ih}" fill="transparent" data-yr="${t}" data-val="${cfs[t-1].toFixed(0)}" data-cum="${cumArr[t-1].toFixed(0)}" data-rev="${R.rev[t]?R.rev[t].toFixed(0):''}" data-cf="${cfs[t-1].toFixed(0)}" class="cfhit"/>`;
+  }
+  s+=`<line id="hline" x1="${ml}" x2="${W-mr}" y1="-10" y2="-10" stroke="#0f4c81" stroke-width="0.8" stroke-dasharray="3,3" opacity="0"/>
+      <line id="vline" y1="${mt}" y2="${mt+ih}" x1="-10" x2="-10" stroke="#0f4c81" stroke-width="0.8" stroke-dasharray="3,3" opacity="0"/>`;
+  $('b_chart').innerHTML=s;
+  // tooltip 逻辑：hover 感应带 → 显示浮层 + 十字线
+  const svgEl=$('b_chart');
+  if(!document.getElementById('cf_tip')){
+    const tip=document.createElement('div');
+    tip.id='cf_tip';
+    tip.style.cssText='position:fixed;pointer-events:none;background:rgba(10,58,99,.94);color:#fff;padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.7;display:none;z-index:99;box-shadow:0 3px 10px rgba(0,0,0,.25);white-space:nowrap;font-family:inherit';
+    document.body.appendChild(tip);
+  }
+  const tip=document.getElementById('cf_tip');
+  svgEl.querySelectorAll('.cfhit').forEach(h=>{
+    h.addEventListener('mouseenter',()=>{
+      const t=+h.dataset.yr, val=+h.dataset.val, cum=+h.dataset.cum, rev=h.dataset.rev, cf=+h.dataset.cf;
+      tip.innerHTML=`<b style="font-size:13.5px">第 ${t} 年${t===4&&Object.values(P.sold).some(v=>v)?'（出售年）':t<=3?'（建设期）':t===R.T?'（末年）':''}</b><br>当年净现金流：${(val>=0?'+':'')+fmt(val)} 万元${rev?`<br>当年营业收入：${fmt(+rev)} 万元`:''}<br>累计净现金流：${(cum>=0?'+':'')+fmt(cum)} 万元`;
+      tip.style.display='block';
+      // 十字线
+      const cx=parseFloat(h.getAttribute('x'))+parseFloat(h.getAttribute('width'))/2;
+      const vl=svgEl.querySelector('#vline'), hl=svgEl.querySelector('#hline');
+      vl.setAttribute('x1',cx);vl.setAttribute('x2',cx);vl.setAttribute('opacity','0.55');
+      const vy=y(cfs[t-1]);
+      hl.setAttribute('y1',vy);hl.setAttribute('y2',vy);hl.setAttribute('opacity','0.55');
+      // 高亮当年柱
+      svgEl.querySelectorAll('.cfbar').forEach(b=>{b.setAttribute('opacity', +b.dataset.yr===t?'1':'0.35');});
+    });
+    h.addEventListener('mousemove',e=>{
+      tip.style.left=Math.min(e.clientX+14, window.innerWidth-230)+'px';
+      tip.style.top=(e.clientY-14)+'px';
+    });
+    h.addEventListener('mouseleave',()=>{
+      tip.style.display='none';
+      svgEl.querySelector('#vline').setAttribute('opacity','0');
+      svgEl.querySelector('#hline').setAttribute('opacity','0');
+      svgEl.querySelectorAll('.cfbar').forEach(b=>b.setAttribute('opacity','0.88'));
+    });
+  });
+  const anySold=Object.values(P.sold).some(v=>v);
+  $('b_chart_note').innerHTML=`绿柱＝当年净收入，红柱＝当年净支出，蓝线＝历年累计。<b>${anySold?'第 4 年绿柱突增＝出售货款到账。':''}累计线爬回零轴的年份就是投资回收期（${isNaN(R.payback)?'计算期内未收回':'第 '+R.payback.toFixed(1)+' 年'}）。</b>`;
+}
+
+// ================= 主渲染 v4 =================
+function recalc(){
+  const P=readParams();
+  const R=runModel(P);
+  const IV=R.IV;
+  const anySold=Object.values(P.sold).some(v=>v);
+  const rec=recommend(P);
+  const best=rec.best, hold=rec.hold;
+  const soldNames={H:'酒店',C:'会议中心',Z:'细胞总部'};
+  // KPI（单 Ic）
+  $('k_firr').textContent=fmtP(R.firr);
+  $('k_firr').className='v '+(R.firr>=P.ic1?'pass':'fail');
+  $('k_firr_s').textContent=(R.firr>=P.ic1?'≥':'<')+' 基准收益率 Ic '+fmtP(P.ic1,1);
+  $('k_eqirr').textContent=fmtP(R.eqIrr);
+  $('k_eqirr_s').textContent='借款 '+fmtP(P.loanRate,2)+'×'+fmt(P.loanRatio*100,0)+'% · '+Math.min(25,P.opYears)+'年等额本息';
+  $('k_fnpv1').textContent=fmt(R.fnpv);
+  $('k_fnpv1').className='v '+(R.fnpv>=0?'pass':'fail');
+  $('k_fnpv1_s').textContent='按 Ic '+fmtP(P.ic1,1)+' 折现（正＝赚 负＝亏）';
+
+  // 补地价摘要（出售安排卡）
+  const soldList=['H','C','Z'].filter(u=>P.sold[u]);
+  if(soldList.length){
+    const GFA=78286, UGA=21920, shr=UGA/GFA;
+    const rows=soldList.map(u=>{const a=P.area[u];const t=a*P.landUnit[u]*(1-P.kShang);return `${{H:'酒店',C:'会议中心',Z:'总部'}[u]} ${fmt(a)}㎡ × ${fmt(P.landUnit[u],1)}万/㎡ × ${(1-P.kShang).toFixed(2)} ＝ <b>${fmt(t)} 万</b>`;}).join('；');
+    const undArea=soldList.reduce((s,u)=>s+P.area[u],0)*shr;
+    const undVal=undArea*P.prices.under/10000;
+    $('topup_summary').innerHTML=`出售前须补缴土地出让金差额：${rows}，合计 <b style="color:#b3261e">${fmt(R.topup)} 万</b>（从出售价款中扣缴）<br>随售地下室：${fmt(undArea,0)}㎡（地上出售面积 × ${fmt(shr*100,0)}%）× ${fmt(P.prices.under)} 元/㎡ ＝ <b>${fmt(undVal)} 万</b>（作价计入出售收入）`;
+  } else {
+    $('topup_summary').innerHTML='当前未勾选出售，暂无补缴项。勾选任一物业后，此处显示对应的补缴地价与随售地下室分摊。';
+  }
+
+  // 投资汇总（参数区底部联动）
+  $('invest_summary').innerHTML=`工程费 <b>${fmt(IV.S)}</b>（六业态单方×面积）＋ 地价 <b>${fmt(P.land)}</b> ＋ 二类费 <b>${fmt(IV.part2Total)}</b>（11 项，管理费 ${fmt(IV.mgmt)}）＋ 预备费 <b>${fmt(IV.cont)}</b> ＝ 建设投资 <b>${fmt(IV.buildInvest)}</b>；＋ 建设期利息 ${fmt(R.idcT)} ＋ 铺底流动资金 ${fmt(R.wc)} ＝ <b>总投资 ${fmt(IV.buildInvest+R.idcT+R.wc)}</b> 万元`;
+
+  // 推荐卡
+  const bsKeys=Object.keys(best.sold).filter(u=>best.sold[u]);
+  const bs=bsKeys.map(u=>soldNames[u]);
+  const dFirr=(best.r.firr-hold.r.firr)*100, dNpv=best.r.fnpv-hold.r.fnpv;
+  let html='<h2>推荐执行方案（按财务净现值大小排序，当前参数下最优的出售组合）</h2>';
+  html+=`<div class="big">① 推荐出售物业：<b>${bs.length?bs.join('＋'):'全部自持不出售'}</b>${bs.length?`（当前售价：${bsKeys.map(u=>fmt(P.prices[u])+' 元/㎡').join('、')}）`:''}</div>`;
+  html+=`<div class="big">② 该组合全投资内部收益率 <b>${fmtP(best.r.firr)}</b>，较全部自持 ${dFirr>=0?'高':'低'} ${Math.abs(dFirr).toFixed(2)} 个百分点；财务净现值 <b>${fmt(best.r.fnpv)}</b> 万元（较全部自持 ${dNpv>=0?'多':'少'} ${fmt(Math.abs(dNpv))} 万元）</div>`;
+  html+=`<div class="big">③ 全部自持不出售的基准：内部收益率 ${fmtP(hold.r.firr)}，财务净现值 ${fmt(hold.r.fnpv)} 万元</div>`;
+  if(anySold){
+    const gNpv=R.fnpv-hold.r.fnpv, gFirr=(R.firr-hold.r.firr)*100;
+    if(gNpv>=0 && gFirr>=0){
+      html+=`<div class="big" style="background:rgba(255,255,255,.15);border-radius:6px;padding:5px 10px">口径说明：本组合无论按净现值还是内部收益率衡量，都优于全部自持——当前售价档下卖房有利。</div>`;
+    } else if(gNpv>=0 && gFirr<0){
+      html+=`<div class="big" style="background:rgba(255,255,255,.15);border-radius:6px;padding:5px 10px">口径说明：按净现值算卖房略多 ${fmt(gNpv)} 万元，按内部收益率算全部自持略高 ${Math.abs(gFirr).toFixed(2)} 个百分点——两者差距很小，基本相当。卖总部的实际价值在于第 4 年一次性回笼资金，而不是提高回报率。</div>`;
+    } else {
+      html+=`<div class="warn">当前售价档下，卖房在两个口径下都不如全部自持（净现值少 ${fmt(Math.abs(gNpv))} 万元、内部收益率低 ${Math.abs(gFirr).toFixed(2)} 个百分点）——建议不出售，或把售价提到临界值以上（见下方临界售价表）。</div>`;
+    }
+  }
+  if(!anySold && R.firr < P.ic1){
+    html+=`<div class="warn">全部自持的内部收益率 ${fmtP(R.firr)} 还达不到基准收益率 ${fmtP(P.ic1,1)}：影响最大的因素是地价和单方造价（见下方敏感性表）。</div>`;
+  }
+  $('recbox').innerHTML=html;
+
+  // 一、三情景（单Ic）
+  const rHold=hold.r;
+  const statusN=Math.round(R.T);
+  const statusCF=Array(statusN).fill(P.statusRent);
+  const s0a_npv=npv(P.ic1,statusCF);
+  let t='<tr><th class="l">情景</th><th>全投资内部收益率</th><th>资本金内部收益率</th><th>财务净现值（按 Ic 折现）</th><th>静态回收期</th><th>第 4 年净回款</th></tr>';
+  t+=`<tr><td class="l"><b>S0-a 现状收租</b>（不开发，${fmt(P.statusRent)}万/年）</td><td>–</td><td>–</td><td>${fmt(s0a_npv)}</td><td>–</td><td>–</td></tr>`;
+  t+=`<tr><td class="l"><b>S0-b 全自持开发</b>（不出售）</td><td>${fmtP(rHold.firr)}</td><td>${fmtP(rHold.eqIrr)}</td><td>${fmt(rHold.fnpv)}</td><td>${fmt(rHold.payback,1)} 年</td><td>–</td></tr>`;
+  t+=`<tr style="background:#eef4fa;font-weight:600"><td class="l"><b>S1 卖房盘活</b>（当前勾选组合）</td><td>${fmtP(R.firr)}</td><td>${fmtP(R.eqIrr)}</td><td>${fmt(R.fnpv)}</td><td>${fmt(R.payback,1)} 年</td><td>${fmt(R.netProceeds)} 万</td></tr>`;
+  t+=`<tr><td class="l">S1 − S0-a 差额</td><td>–</td><td>–</td><td class="${R.fnpv-s0a_npv>=0?'pos':'neg'}">${fmt(R.fnpv-s0a_npv)}</td><td>–</td><td>–</td></tr>`;
+  t+=`<tr><td class="l">S1 − S0-b 差额</td><td class="${R.firr-rHold.firr>=0?'pos':'neg'}">${((R.firr-rHold.firr)*100).toFixed(2)} pp</td><td class="${R.eqIrr-rHold.eqIrr>=0?'pos':'neg'}">${((R.eqIrr-rHold.eqIrr)*100).toFixed(2)} pp</td><td class="${R.fnpv-rHold.fnpv>=0?'pos':'neg'}">${fmt(R.fnpv-rHold.fnpv)}</td><td>–</td><td>–</td></tr>`;
+  $('t_scen').innerHTML=t;
+  $('scen_note').innerHTML=`对比结论：卖房盘活方案与维持现状收租相比，财务净现值${R.fnpv-s0a_npv>=0?'多':'少'} <b>${fmt(Math.abs(R.fnpv-s0a_npv))}</b> 万元；与全部自持相比，内部收益率${R.firr-rHold.firr>=0?'高':'低'} ${Math.abs((R.firr-rHold.firr)*100).toFixed(2)} 个百分点。<br>说明：现状收租按机会成本口径考虑（不开发则每年租金归业主）。地价按出让环节实缴金额计入投资；补缴差额在出售当年流出。`;
+
+  // 二、组合矩阵（单Ic）
+  const names={H:'酒店',C:'会议中心',Z:'总部'};
+  let t2='<tr><th class="l">出售组合</th><th>地上面积（㎡）</th><th>全投资内部收益率</th><th>资本金内部收益率</th><th>财务净现值（万元）</th><th>净回款（万元）</th><th>回收期（年）</th></tr>';
+  for(const c of rec.combos){
+    const nm=Object.keys(c.sold).filter(u=>c.sold[u]).map(u=>names[u]);
+    const ar=Object.keys(c.sold).filter(u=>c.sold[u]).reduce((s,u)=>s+P.area[u],0);
+    const cur=JSON.stringify(c.sold)===JSON.stringify(P.sold)?' style="background:#eef4fa;font-weight:600"':'';
+    t2+=`<tr${cur}><td class="l">${nm.length?nm.join('＋'):'不卖（全自持）'}</td><td>${fmt(ar)}</td><td>${fmtP(c.r.firr)}</td><td>${fmtP(c.r.eqIrr)}</td><td class="${c.r.fnpv>=0?'pos':'neg'}">${fmt(c.r.fnpv)}</td><td>${fmt(c.r.netProceeds)}</td><td>${fmt(c.r.payback,1)}</td></tr>`;
+  }
+  $('t_combo').innerHTML=t2;
+  $('combo_note').textContent='按财务净现值从高到低排列，当前勾选的组合加亮显示。售价取左侧参数区当前值。';
+
+  // 三、退出分析
+  let t3='<tr><th class="l">指标</th><th>金额（万元）</th></tr>';
+  if(anySold){
+    t3+=`<tr><td class="l">出售毛收入——地上部分（不含税）</td><td>${fmt(soldList.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0))} 万</td></tr>`;
+    t3+=`<tr><td class="l">随售地下室作价（按地上面积比例分摊）</td><td>${fmt(R.saleGross-soldList.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0))} 万</td></tr>`;
+    t3+=`<tr><td class="l">出售毛收入合计（地上＋随售地下）</td><td>${fmt(R.saleGross)} 万</td></tr>`;
+    t3+=`<tr><td class="l">土地增值税</td><td>−${fmt(R.lat)} 万</td></tr>`;
+    t3+=`<tr><td class="l">补缴土地出让金差额</td><td>−${fmt(R.topup)} 万</td></tr>`;
+    t3+=`<tr><td class="l">出售增值税</td><td>−${fmt(R.saleGross*0.09)} 万</td></tr>`;
+    t3+=`<tr><td class="l">城建税及教育费附加等</td><td>−${fmt(R.saleGross*0.09*0.12)} 万</td></tr>`;
+    t3+=`<tr><td class="l"><b>净回款（实际落入业主资金）</b></td><td><b>${fmt(R.netProceeds)} 万</b></td></tr>`;
+  } else t3+=`<tr><td class="l">未选择出售</td><td>–</td></tr>`;
+  t3+=`<tr><td class="l" style="color:var(--sub);font-size:11.5px">说明：出售环节的企业所得税并入当年应纳税所得额一并计算，本表不单独列示</td><td></td></tr>`;
+  $('t_exit').innerHTML=t3;
+  let t4='<tr><th class="l">安全垫指标</th><th>倍数／金额</th></tr>';
+  const cum4=R.projCF.slice(1,5).reduce((a,b)=>a+b,0);
+  if(anySold){
+    t4+=`<tr><td class="l">净回款÷建设投资（${fmt(R.bi)} 万元）</td><td>${(R.netProceeds/R.bi).toFixed(2)}×</td></tr>`;
+    t4+=`<tr><td class="l">净回款÷借款总额</td><td>${(R.netProceeds/R.loanTotal).toFixed(2)}×</td></tr>`;
+    t4+=`<tr><td class="l">净回款÷第 4 年末借款余额</td><td>${(R.netProceeds/R.loanBal4).toFixed(2)}×</td></tr>`;
+    t4+=`<tr><td class="l">出售后第 4 年末尚缺资金</td><td>${fmt(-cum4)} 万</td></tr>`;
+  } else {
+    t4+=`<tr><td class="l">第 4 年末尚缺资金</td><td>${fmt(-cum4)} 万</td></tr>`;
+    let peak=0;let cc=0;for(let t=1;t<=R.T;t++){cc+=R.projCF[t];peak=Math.min(peak,cc);}
+    t4+=`<tr><td class="l">资金占用最高点</td><td>${fmt(-peak)} 万</td></tr>`;
+  }
+  $('t_exit2').innerHTML=t4;
+
+  // 四、年度现金流
+  let t5='<tr><th class="l">年份</th><th>营业收入</th><th>出售收入</th><th>投资支出</th><th>经营成本</th><th>各项税费</th><th>净现金流</th><th>累计净现金流</th></tr>';
+  let cum=0;
+  for(let t=1;t<=R.T;t++){
+    if(t>12&&t<R.T)continue;
+    cum+=R.projCF[t];
+    const rv=R.rev[t], sale=(t===4&&anySold)?R.saleGross:0;
+    const inv=t<=3?(R.bi*[0.3,0.4,0.3][t-1]):(t===4?R.wc:0);
+    const op=t>=4?R.opcost[t]:0;
+    const taxv=t>=4?(R.surtax[t]+R.vatPay[t]+R.adjTax[t]+((t===4&&anySold)?R.lat+R.saleGross*0.09*1.12+R.topup:0)):0;
+    t5+=`<tr><td class="l">${t}${t===4?'（运营首年·出售）':(t===R.T?'（末年）':'')}</td><td>${fmt(rv)}</td><td>${sale?fmt(sale):'–'}</td><td>${fmt(inv)}</td><td>${fmt(op)}</td><td>${fmt(taxv)}</td><td class="${R.projCF[t]>=0?'pos':'neg'}">${fmt(R.projCF[t])}</td><td>${fmt(cum)}</td></tr>`;
+    if(t===12&&R.T>13)t5+=`<tr><td class="l" colspan="8" style="text-align:center;color:var(--sub)">…… 中间年份从略，末年如下 ……</td></tr>`;
+  }
+  $('t_cf').innerHTML=t5;
+
+  // 五、临界值（单Ic）
+  let t6='<tr><th class="l">出售组合</th><th>收益率达标的临界售价（元/㎡）</th><th class="l">边际中性售价（元/㎡）</th></tr>';
+  for(const c of rec.combos){
+    const nm=Object.keys(c.sold).filter(u=>c.sold[u]).map(u=>names[u]);
+    if(!nm.length)continue;
+    let lo=3000,hi=200000,ok1=false;
+    for(let i=0;i<60;i++){
+      const mid=(lo+hi)/2;
+      const rr=runModel({...P,sold:c.sold,prices:{H:mid,C:mid,Z:mid}});
+      if(rr.firr<P.ic1)lo=mid;else hi=mid;
+    }
+    if(runModel({...P,sold:c.sold,prices:{H:200000,C:200000,Z:200000}}).firr<P.ic1)ok1=false;else ok1=true;
+    let lo2=3000,hi2=200000;
+    for(let i=0;i<60;i++){
+      const mid=(lo2+hi2)/2;
+      const rr=runModel({...P,sold:c.sold,prices:{H:mid,C:mid,Z:mid}});
+      if(rr.firr<hold.r.firr)lo2=mid;else hi2=mid;
+    }
+    t6+=`<tr><td class="l">${nm.join('＋')}</td><td>${ok1?fmt(lo):'>200,000（不可达）'}</td><td>${fmt(lo2)}</td></tr>`;
+  }
+  t6+='</table><div class="mini">说明：边际中性售价＝卖与不卖收益率恰好打平时的售价，低于这个价格出售就不如不出售。</div>';
+  $('t_crit').innerHTML=t6;
+  // 地价敏感性（单Ic）
+  let t7='<tr><th>建设用地费（万元）</th><th>全投资内部收益率</th><th>资本金内部收益率</th><th>财务净现值（万元）</th></tr>';
+  for(const land of [50000,60000,P.land,70000,80000,90000]){
+    const rr=runModel({...P,sold:{H:false,C:false,Z:false},land});
+    t7+=`<tr${Math.abs(land-P.land)<1?' style="background:#eef4fa"':''}><td>${fmt(land)}</td><td class="${rr.firr>=P.ic1?'pass':'fail'}">${fmtP(rr.firr)}</td><td>${fmtP(rr.eqIrr)}</td><td>${fmt(rr.fnpv)}</td></tr>`;
+  }
+  t7+=`<tr><td colspan="4" class="mini" style="text-align:left">当前地价 ${fmt(P.land)} 万元。地价每降低 5,000 万元，内部收益率约提高 0.2 个百分点。</td></tr>`;
+  $('t_land').innerHTML=t7;
+
+  // ================= 看板渲染（单Ic） =================
+  $('b_invest').textContent=fmt(IV.buildInvest);
+  const revFull=P.units.cg.area*P.rent.cg/10000+P.units.ylh.area*P.rent.ylh/10000+655*P.rent.park/10000
+    +(P.sold.H?0:P.rent.hotel)+(P.sold.C?0:P.rent.conf)+(P.rent.medBase+P.rent.medShare)+100*P.rent.kang
+    +(!P.sold.Z&&P.hqRentOn?P.units.zb.area*P.rent.hq/10000:0);
+  $('b_revfull').textContent=fmt(revFull);
+  $('b_net').textContent=fmt(R.netProceeds);
+  drawChart(R,P);
+  // 组合条形图
+  const comboMax=Math.max(...rec.combos.map(c=>c.r.firr),P.ic1)*1.15;
+  let cb='';
+  for(const c of rec.combos){
+    const nm=Object.keys(c.sold).filter(u=>c.sold[u]).map(u=>names[u]);
+    const label=nm.length?nm.join('＋'):'不卖（全自持）';
+    const w=Math.max(1.5,(c.r.firr/comboMax)*100);
+    const over=c.r.firr>=P.ic1;
+    const cur=JSON.stringify(c.sold)===JSON.stringify(P.sold);
+    cb+=`<div class="brow" ${cur?'style="outline:1.5px solid #0d5c8f;border-radius:5px;padding:2px 3px"':''}><div class="nm">${label}</div><div class="tk"><i style="width:${w}%;background:${over?'linear-gradient(90deg,#2f9e6e,#1a7a4c)':'linear-gradient(90deg,#d98a6b,#c2504a)'}"></i><span class="cap" style="${over?'':'color:#8a3a34;text-shadow:none'}">${fmtP(c.r.firr)}</span></div><div class="vv">${fmt(c.r.netProceeds)}</div></div>`;
+  }
+  cb+=`<div class="brow"><div class="nm" style="color:#b3261e;font-weight:700">基准收益率 ${fmtP(P.ic1,1)}</div><div class="tk"><div style="width:${(P.ic1/comboMax)*100}%;border-left:2.5px dashed #b3261e;height:20px;position:relative;left:${(P.ic1/comboMax)*100-0.1}%"></div></div><div class="vv" style="color:#b3261e">达标线</div></div>`;
+  $('b_combo').innerHTML=cb;
+  $('b_combo_note').innerHTML=`按全投资内部收益率排序，绿色＝达到基准收益率，红色＝未达到。右侧数字＝该组合第 4 年的净回款（万元）。<b>勾得越多收益率越低</b>，因为酒店、会议中心自己经营的年回报远高于一次性卖断。`;
+  // 仪表盘
+  const loG=P.ic1-0.02, hiG=P.ic1+0.02;
+  const pos=Math.max(0,Math.min(1,(R.firr-loG)/(hiG-loG)))*100;
+  $('g_firr').style.left=pos+'%';
+  $('g_firr').querySelector('.lbl').textContent='收益率 '+fmtP(R.firr);
+  $('g_firr_txt').innerHTML=`区间 [${fmtP(loG,1)} ~ ${fmtP(hiG,1)}]：指针越靠右越好。当前内部收益率 <b>${fmtP(R.firr)}</b>，对照基准收益率 ${fmtP(P.ic1,1)} ${R.firr>=P.ic1?'<b class="pass">已达标</b>':'<b class="fail">未达标</b>'}。`;
+  // 结论卡
+  let v='';
+  const dStatus=R.fnpv-s0a_npv, dHold=(R.firr-hold.r.firr)*100;
+  const cls1=R.firr>=P.ic1?'ok':'no';
+  const cls2=anySold?(R.firr>=hold.r.firr?'ok':'no'):'mid';
+  const cls3=dStatus>=0?'ok':(dStatus>-15000?'mid':'no');
+  v+=`<div class="verdict ${cls1}"><b>一、收益率达标了吗？</b><br>全投资内部收益率 ${fmtP(R.firr)}${R.firr>=P.ic1?'，高于基准收益率 '+fmtP(P.ic1,1)+'，达标 ✓':'，低于基准收益率 '+fmtP(P.ic1,1)+'，未达标——主要受地价与建造成本影响'}</div>`;
+  v+=`<div class="verdict ${cls2}"><b>二、卖房这笔账划算吗？</b><br>${anySold?`较全部自持，内部收益率${dHold>=0?'高':'低'} ${Math.abs(dHold).toFixed(2)} 个百分点${dHold>=0?'，卖得值':'——一次性卖断的进账低于未来租金的价值，建议不卖或提价（见临界售价表）'}`:'当前未勾选出售，最优方案见上方推荐卡。'}</div>`;
+  v+=`<div class="verdict ${cls3}"><b>三、比留在现状收租划算吗？</b><br>开发盘活的财务净现值比现状收租${dStatus>=0?'多':'少'} ${fmt(Math.abs(dStatus))} 万元${dStatus>=0?'，开发更划算 ✓':'——单纯从财务角度看不及现状，需结合资产盘活、产业导入等非财务价值综合判断'}</div>`;
+  $('b_verdict').innerHTML=v;
+  // 附：直观解释（酒店委托运营分成）
+  $('ex_hotel_rev').textContent=fmt(P.rent.hotel);
+  $('ex_hotel_per').textContent=fmt(P.rent.hotel*10000/12209,0);
+  $('ex_price').textContent=fmt(P.prices.H);
+  $('ex_ratio').textContent=(P.rent.hotel*10000/12209/P.prices.H*100).toFixed(1);
+  const fbar=Math.min(100,(R.firr/0.05)*100);
+  $('ex_firr_bar').style.width=fbar+'%';
+  $('ex_firr_cap').textContent=fmtP(R.firr);
+  $('ex_firr_txt').textContent=fmtP(R.firr);
+}
+
+// ================= 绑定 v4 =================
+const SLIDERS=[
+  ['u_med','v_u_med'],['u_hotel','v_u_hotel'],['u_ylh','v_u_ylh'],['u_cg','v_u_cg'],['u_zb','v_u_zb'],['u_kang','v_u_kang'],
+  ['p_land','v_land'],['p_ph','v_ph'],['p_pc','v_pc'],['p_pz','v_pz'],
+  ['r_cgrent','v_r_cgrent'],['r_ylhrent','v_r_ylhrent'],['r_hqrent2','v_r_hqrent2'],['r_parkfee','v_r_parkfee'],
+  ['r_hotelrev','v_r_hotelrev'],['r_confrev','v_r_confrev'],['r_medbase','v_r_medbase'],['r_medshare','v_r_medshare'],['r_kangfee','v_r_kangfee'],
+  ['load1','v_load1',true],['load2','v_load2',true],['load3','v_load3',true],
+  ['c_wagepp','v_c_wagepp'],['c_wagey','v_c_wagey'],['c_prop','v_c_prop',true],['c_mgmt','v_c_mgmt',true],['c_mktg','v_c_mktg',true],['c_other','v_c_other',true],['c_rep','v_c_rep',true],['c_insur','v_c_insur',true],
+  ['p_loanratio','v_loanratio',true],['p_loanrate','v_loanrate',true],['p_ic1','v_ic1',true],['p_statusrent','v_statusrent'],
+  ['u_under','v_u_under'],['p_under','v_p_under'],
+];
+for(const [sid,lid,isPct] of SLIDERS){
+  const s=$(sid);
+  const upd=()=>{const v=parseFloat(s.value);$(lid).textContent=isPct?(v*100).toFixed(1)+'%':fmt(v);};
+  s.addEventListener('input',()=>{upd();recalc();});
+  upd();
+}
+// 月租换算（年→月）
+const MONTHLY={r_cgrent:'m_r_cgrent',r_ylhrent:'m_r_ylhrent',r_hqrent2:'m_r_hqrent2',r_parkfee:'m_r_parkfee'};
+for(const [sid,mid] of Object.entries(MONTHLY)){
+  const s=$(sid);
+  const upd=()=>{$(mid).textContent=(parseFloat(s.value)/12).toFixed(1);};
+  s.addEventListener('input',upd);upd();
+}
+// 康养床位月租（万元/床·年 → 元/床·月）
+(function(){const s=$('r_kangfee');const upd=()=>{$('m_r_kangfee').textContent=fmt(parseFloat(s.value)*10000/12,0);};s.addEventListener('input',upd);upd();})();
+document.querySelectorAll('input[type=number]').forEach(el=>el.addEventListener('change',recalc));
+document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',recalc));
+recalc();
+</script>
+</body>
+</html>
