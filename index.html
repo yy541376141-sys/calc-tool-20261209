@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>梅宾地块卖房盘活测算工具 v6</title>
+<title>梅宾地块卖房盘活测算工具 v7</title>
 <style>
 :root{
   --bg:#eef1f5; --card:#fff; --line:#dfe4ea; --txt:#16202b; --sub:#5d6a78;
@@ -98,7 +98,7 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 </head>
 <body>
 <div class="wrap">
-<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v6</span></h1>
+<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v7</span></h1>
 <div class="sub">测算口径与 2026 年 12 月 1 日版经济测算表一脉相承（四项核心指标经复核偏差为零）· 土地出让金先按政策折缴、出售时补足差额 · 供有林集团董事会决策参考 · 2026 年 12 月 9 日</div>
 <div style="background:linear-gradient(90deg,#fdf3f1,#f9ebe9);border:1.5px solid #e4a39c;border-radius:10px;padding:9px 16px;margin-bottom:16px;font-size:12.5px;color:#7a1d16;line-height:1.85;box-shadow:0 1px 2px rgba(169,50,38,.05)">
 <b>重要提示：</b>以下四项口径尚未取得书面确认，本工具测算结果属「口径待定」性质，仅供有林集团董事会决策参考，请勿直接对外引用——
@@ -184,8 +184,8 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <input type="range" id="r_medbase" min="500" max="8000" step="100" value="3800"><div class="hint">保底租金（原口径含营收分成，如需拆分可下调保底、上调分成）</div></div>
 <div class="sld"><label>国际医疗 · 营收分成（GM 口径）<span class="val" id="v_r_medshare"></span> 万元/年</label>
 <input type="range" id="r_medshare" min="0" max="5000" step="100" value="0"><div class="hint">默认 0（分成并入保底口径）；有实际分成条款时填</div></div>
-<div class="sld"><label>康养康复合作 · 分成 <span class="val" id="v_r_kangfee"></span> 万元/床·年（<span id="m_r_kangfee"></span> 元/床·月）× 100 床</label>
-<input type="range" id="r_kangfee" min="4" max="40" step="1" value="14"></div>
+<div class="sld"><label>康养床位月费 · <span class="val" id="v_r_kangfee"></span> 元/床·月（<span id="m_r_kangfee"></span> 万/床·年）× 100 床</label>
+<input type="range" id="r_kangfee" min="1" max="6" step="0.1" value="3"><div class="hint">自营口径：满租 100 床×3 万/床·月＝3,600 万/年；随出租率爬坡。成本按下方康养自营成本单列计算</div></div>
 </details>
 <details open>
 <summary>出租率与爬坡</summary>
@@ -202,9 +202,12 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <h2>④ 运营成本（达产年 · 科目可调）</h2>
 <div class="sld"><label>工资福利 · <span class="val" id="v_c_wagepp"></span> 人 × <span class="val" id="v_c_wagey"></span> 万/人·年</label>
 <div class="row2" style="margin-top:2px">
-<div><input type="range" id="c_wagepp" min="30" max="200" step="2" value="72"></div>
+<div><input type="range" id="c_wagepp" min="30" max="250" step="2" value="162"></div>
 <div><input type="range" id="c_wagey" min="8" max="30" step="1" value="16"></div>
-</div></div>
+</div>
+<div class="hint">默认 162 人＝其余业态 72 人＋康养护理 90 人（0.9 人/床×100 床，护理员:医护:后勤＝0.55:0.15:0.2）；康养人力为固定成本，不随入住率折减</div></div>
+<div class="sld"><label>康养变动成本 · 康养收入× <span class="val" id="v_c_kangvar"></span>（餐食耗材能源等）</label>
+<input type="range" id="c_kangvar" min="0.20" max="0.50" step="0.01" value="0.37"><div class="hint">餐食约 11%＋护理耗材 5%＋能源物业分摊 10%＋管理保险等 11%；随入住率变动。护理人力为固定成本已计入工资，不随入住率折减</div></div>
 <div class="sld"><label>物业与能源 · 营业收入× <span class="val" id="v_c_prop"></span></label>
 <input type="range" id="c_prop" min="0.05" max="0.25" step="0.005" value="0.12"></div>
 <div class="sld"><label>管理杂费 · 营业收入× <span class="val" id="v_c_mgmt"></span></label>
@@ -486,7 +489,7 @@ function runModel(P){
     ['hotel',P.rent.hotel, 6],                           // 酒店委托运营分成
     ['conf',P.rent.conf, 6],                             // 会议中心分成
     ['med',P.rent.medBase+P.rent.medShare, 9],           // 国际医疗保底+分成
-    ['kang',100*P.rent.kang, 0],                         // 康养分成
+    ['kang',P.rent.kang*12*100, 9],                          // 康养自营：万元/床·月×12×100床＝万元/年
     ['hq',P.units.zb.area*P.rent.hq/10000, 9],           // 总部出租
   ];
   for(let t=4;t<=T;t++){
@@ -499,10 +502,15 @@ function runModel(P){
       const amt=full*lf*gf; rev[t]+=amt; outVat[t]+=amt*vat/100;
     }
   }
-  // 成本（科目化）
+  // 成本（科目化；康养自营成本单列：变动成本随收入，护理人力含在工资总额内不随出租率折减）
   const opcost=Array(T+1).fill(0), energyBase=Array(T+1).fill(0), inVat=Array(T+1).fill(0);
+  const kangFull=P.rent.kang*12*100;   // 康养满租收入（万元/年）
   for(let t=4;t<=T;t++){
-    const rc=rev[t]*(P.cost.prop+P.cost.mgmt+P.cost.mktg+P.cost.other);
+    const k=t-3, lf=k<=1?P.load[0]:(k===2?P.load[1]:P.load[2]), gf=k<=3?1:Math.pow(1+P.growth,k-3);
+    // 四率基数＝剔除康养后的收入（康养成本走单列口径，避免重复计）
+    const kangRev=kangFull*lf*gf*(P.sold.Y?0:1);
+    const revExKang=rev[t]-kangRev;
+    const rc=revExKang*(P.cost.prop+P.cost.mgmt+P.cost.mktg+P.cost.other)+kangRev*P.cost.kangVar;
     const ic=P.cost.wagePP*P.cost.wageY+bi*P.cost.rep+bi*P.cost.insur;
     opcost[t]=rc+ic;
     energyBase[t]=rev[t]*P.cost.prop;   // 进项税基＝物业能源科目
@@ -608,7 +616,7 @@ function readParams(){
     under:{area:21920,up:num('u_under')},
     rent:{cg:num('r_cgrent'),ylh:num('r_ylhrent'),park:num('r_parkfee'),hotel:num('r_hotelrev'),conf:num('r_confrev'),medBase:num('r_medbase'),medShare:num('r_medshare'),kang:num('r_kangfee'),hq:num('r_hqrent2')},
     load:[num('load1'),num('load2'),num('load3')],
-    cost:{wagePP:num('c_wagepp'),wageY:num('c_wagey'),prop:num('c_prop'),mgmt:num('c_mgmt'),mktg:num('c_mktg'),other:num('c_other'),rep:num('c_rep'),insur:num('c_insur')},
+    cost:{wagePP:num('c_wagepp'),wageY:num('c_wagey'),prop:num('c_prop'),mgmt:num('c_mgmt'),mktg:num('c_mktg'),other:num('c_other'),rep:num('c_rep'),insur:num('c_insur'),kangVar:num('c_kangvar')},
     prices:{H:num('p_ph'),C:num('p_pc'),Z:num('p_pz'),Y:num('p_py'),under:num('p_under')},
     sold:{H:$('c_h').checked,C:$('c_c').checked,Z:$('c_z').checked,Y:$('c_y').checked},
     hqRentOn:$('c_hqrent').checked, opYears:Math.round(num('p_opyears')),
@@ -901,7 +909,7 @@ function recalc(){
   // ================= 看板渲染（单Ic） =================
   $('b_invest').textContent=fmt(IV.buildInvest);
   const revFull=(P.sold.Y?0:P.units.ylh.area*P.rent.ylh/10000)+P.units.cg.area*P.rent.cg/10000+655*P.rent.park/10000
-    +(P.sold.H?0:P.rent.hotel)+(P.sold.C?0:P.rent.conf)+(P.rent.medBase+P.rent.medShare)+100*P.rent.kang
+    +(P.sold.H?0:P.rent.hotel)+(P.sold.C?0:P.rent.conf)+(P.rent.medBase+P.rent.medShare)+P.rent.kang*12*100
     +(!P.sold.Z&&P.hqRentOn?P.units.zb.area*P.rent.hq/10000:0);
   $('b_revfull').textContent=fmt(revFull);
   $('b_net').textContent=fmt(R.netProceeds);
@@ -954,7 +962,7 @@ const SLIDERS=[
   ['r_cgrent','v_r_cgrent'],['r_ylhrent','v_r_ylhrent'],['r_hqrent2','v_r_hqrent2'],['r_parkfee','v_r_parkfee'],
   ['r_hotelrev','v_r_hotelrev'],['r_confrev','v_r_confrev'],['r_medbase','v_r_medbase'],['r_medshare','v_r_medshare'],['r_kangfee','v_r_kangfee'],
   ['load1','v_load1',true],['load2','v_load2',true],['load3','v_load3',true],
-  ['c_wagepp','v_c_wagepp'],['c_wagey','v_c_wagey'],['c_prop','v_c_prop',true],['c_mgmt','v_c_mgmt',true],['c_mktg','v_c_mktg',true],['c_other','v_c_other',true],['c_rep','v_c_rep',true],['c_insur','v_c_insur',true],
+  ['c_wagepp','v_c_wagepp'],['c_wagey','v_c_wagey'],['c_prop','v_c_prop',true],['c_mgmt','v_c_mgmt',true],['c_mktg','v_c_mktg',true],['c_other','v_c_other',true],['c_rep','v_c_rep',true],['c_insur','v_c_insur',true],['c_kangvar','v_c_kangvar',true],
   ['p_loanratio','v_loanratio',true],['p_loanrate','v_loanrate',true],['p_ic1','v_ic1',true],['p_statusrent','v_statusrent'],
   ['u_under','v_u_under'],['p_under','v_p_under'],['p_bare','v_bare',true],
 ];
@@ -971,8 +979,8 @@ for(const [sid,mid] of Object.entries(MONTHLY)){
   const upd=()=>{$(mid).textContent=(parseFloat(s.value)/12).toFixed(1);};
   s.addEventListener('input',upd);upd();
 }
-// 康养床位月租（万元/床·年 → 元/床·月）
-(function(){const s=$('r_kangfee');const upd=()=>{$('m_r_kangfee').textContent=fmt(parseFloat(s.value)*10000/12,0);};s.addEventListener('input',upd);upd();})();
+// 康养床位年费（万元/床·月 → 万元/床·年）
+(function(){const s=$('r_kangfee');const upd=()=>{$('m_r_kangfee').textContent=(parseFloat(s.value)*12).toFixed(1);};s.addEventListener('input',upd);upd();})();
 document.querySelectorAll('input[type=number]').forEach(el=>el.addEventListener('change',recalc));
 document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',recalc));
 recalc();
