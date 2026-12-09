@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>梅宾地块卖房盘活测算工具 v5</title>
+<title>梅宾地块卖房盘活测算工具 v6</title>
 <style>
 :root{
   --bg:#eef1f5; --card:#fff; --line:#dfe4ea; --txt:#16202b; --sub:#5d6a78;
@@ -98,7 +98,7 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 </head>
 <body>
 <div class="wrap">
-<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v5</span></h1>
+<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v6</span></h1>
 <div class="sub">测算口径与 2026 年 12 月 1 日版经济测算表一脉相承（四项核心指标经复核偏差为零）· 土地出让金先按政策折缴、出售时补足差额 · 供有林集团董事会决策参考 · 2026 年 12 月 9 日</div>
 <div style="background:linear-gradient(90deg,#fdf3f1,#f9ebe9);border:1.5px solid #e4a39c;border-radius:10px;padding:9px 16px;margin-bottom:16px;font-size:12.5px;color:#7a1d16;line-height:1.85;box-shadow:0 1px 2px rgba(169,50,38,.05)">
 <b>重要提示：</b>以下四项口径尚未取得书面确认，本工具测算结果属「口径待定」性质，仅供有林集团董事会决策参考，请勿直接对外引用——
@@ -137,14 +137,21 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <div class="hint" style="margin:-4px 0 8px">出售前须补缴土地出让金差额（＝出售面积×全额楼面地价×(1−商服折减系数)），勾选后实时显示在下方</div>
 <div id="topup_summary" class="note" style="margin:0 0 10px"></div>
 <div class="sld"><label>酒店售价 <span class="val" id="v_ph"></span> 元/㎡</label>
-<input type="range" id="p_ph" min="5000" max="60000" step="500" value="13000"></div>
+<input type="range" id="p_ph" min="5000" max="60000" step="500" value="13000">
+<div class="hint" id="ref_ph"></div></div>
 <div class="sld"><label>会议中心（路演中心）售价 <span class="val" id="v_pc"></span> 元/㎡</label>
-<input type="range" id="p_pc" min="5000" max="60000" step="500" value="10000"></div>
+<input type="range" id="p_pc" min="5000" max="60000" step="500" value="10000">
+<div class="hint" id="ref_pc"></div></div>
 <div class="sld"><label>细胞总部售价 <span class="val" id="v_pz"></span> 元/㎡</label>
-<input type="range" id="p_pz" min="5000" max="60000" step="500" value="18000"></div>
+<input type="range" id="p_pz" min="5000" max="60000" step="500" value="18000">
+<div class="hint" id="ref_pz"></div></div>
 <div class="sld"><label>银龄汇售价 <span class="val" id="v_py"></span> 元/㎡</label>
-<input type="range" id="p_py" min="5000" max="60000" step="500" value="10000"><div class="hint">按收益法反算：年租金 940 元/㎡·年 ÷ 资本化率 7% ≈ 13,400 元/㎡，参考商业裙楼流动性折价取 10,000</div></div>
-<div class="hint" style="margin-bottom:6px">默认售价按市场调研设定：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城），京溪非核心区位按 8 折取总部 18,000；整栋酒店按收益法 13,000；会议中心单一功能折价 10,000。</div>
+<input type="range" id="p_py" min="5000" max="60000" step="500" value="10000">
+<div class="hint">按收益法反算：年租金 940 元/㎡·年 ÷ 资本化率 7% ≈ 13,400 元/㎡，参考商业裙楼流动性折价取 10,000</div>
+<div class="hint" id="ref_py"></div></div>
+<div class="sld"><label>出售部分毛坯交付 · 建安按 <span class="val" id="v_bare"></span> 计</label>
+<input type="range" id="p_bare" min="0.5" max="1" step="0.05" value="0.85"><div class="hint">出售部分毛坯交付，精装、医用专项、声光电等后期投入由买方承担——售出面积建安按此系数折减，同步降低建设投资与出售账面成本</div></div>
+<div class="hint" style="margin-bottom:6px">默认售价按市场调研设定：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城），京溪非核心区位按 8 折取总部 18,000；整栋酒店按收益法 13,000；会议中心单一功能折价 10,000。各售价下方的成本构成参考＝楼面地价＋毛坯建安＋随售地下分摊，售价高于参考值即为溢价出售。</div>
 <div class="sld"><label>随售地下室作价 <span class="val" id="v_p_under"></span> 元/㎡</label>
 <input type="range" id="p_under" min="0" max="15000" step="500" value="6000"><div class="hint">出售单元按地上面积比例分摊地下面积（分摊比 21,920÷78,286≈28%）；作价参考白云区产权车位 20 万/泊 ÷ 33.5㎡/泊 ≈ 6,000 元/㎡（天河一手车位 20.8—23.8 万、白云个案 13—15 万）</div></div>
 <div class="check"><input type="checkbox" id="c_h"><label for="c_h" style="margin:0">卖酒店（12,209㎡）</label></div>
@@ -432,7 +439,16 @@ function calcInvest(P){
 }
 function runModel(P){
   const cy=3, nOp=P.opYears, T=cy+nOp;
-  const IV=calcInvest(P);
+  const IV0=calcInvest(P);
+  // 出售部分毛坯交付：售出面积建安按 kBare 折减，二类费预备费按同比例联动
+  const soldHotelArea=(P.sold.H?12209:0)+(P.sold.C?4000:0);
+  let engSave=0;
+  if(soldHotelArea) engSave+=soldHotelArea*P.units.hotel.up*(1-P.kBare)/10000;
+  if(P.sold.Z) engSave+=P.units.zb.area*P.units.zb.up*(1-P.kBare)/10000;
+  if(P.sold.Y) engSave+=P.units.ylh.area*P.units.ylh.up*(1-P.kBare)/10000;
+  const feeRatio=(IV0.part2Total+IV0.cont)/IV0.S;   // 二类费＋预备费相对工程费的联动比率
+  const saveTotal=engSave*(1+feeRatio);
+  const IV=engSave>0?{...IV0,S:IV0.S-engSave,cont:IV0.cont-engSave*IV0.cont/IV0.S,part2Total:IV0.part2Total-engSave*IV0.part2Total/IV0.S,buildInvest:IV0.buildInvest-saveTotal,mgmt:IV0.mgmt,jl:IV0.jl,sj:IV0.sj}:{...IV0};
   const bi=IV.buildInvest;
   const soldUnits=['H','C','Z','Y'].filter(u=>P.sold[u]);
   const GFA=78286, UGA=21920;   // 地上计容 / 地下建筑面积
@@ -502,11 +518,14 @@ function runModel(P){
   // 折旧
   const dep=Array(T+1).fill(0);
   for(let t=4;t<=T;t++) dep[t]=(soldUnits.length?faOrig*(1-soldAreaGFA/78286):faOrig)*0.95/40;   // 折旧按地上出售比例剔除（地下随售转出）
-  // 出售损益（账面成本＝地上地价＋地上建安＋分摊地下建安）
-  const bldRate=(bi-P.land-P.under.area*P.under.up/10000)/78286;   // 地上建安单方（剔地下）
+  // 出售损益（账面成本＝地上地价＋地上建安（毛坯口径）＋分摊地下建安）
+  const bldRate0=(IV0.buildInvest-P.land-P.under.area*P.under.up/10000)/78286;   // 精装口径地上单方（含二类费预备费摊入）
   let saleCost=0;
-  for(const u of soldUnits) saleCost+=P.area[u]*P.landUnit[u]+P.area[u]*bldRate;
+  for(const u of soldUnits) saleCost+=P.area[u]*(P.landUnit[u]+bldRate0*P.kBare);
   if(soldUnits.length) saleCost+=soldUnderArea*P.under.up/10000;   // 随售地下建安成本
+  const saleCostFull=soldUnits.length?saleCost+engSave*(1+feeRatio):0;   // 若精装交付的账面成本（对照用）
+  const saleGrossUp=soldUnits.length?soldUnits.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0):0;   // 地上毛收入
+  const saleGrossUnder=soldUnits.length?soldUnderArea*P.prices.under/10000:0;   // 随售地下作价
   const saleVat=saleGross*0.09, saleSurtax=saleVat*0.12;
   let lat=0;
   if(soldUnits.length&&saleGross>0){
@@ -556,6 +575,7 @@ function runModel(P){
   return {
     firr:irr(cfP), eqIrr:irr(cfE), fnpv:npv(P.ic1,cfP),
     payback, loanTotal, loanBal4, netProceeds, saleGross, lat, topup, saleGain,
+    saleCost, saleCostFull, saleGrossUp, saleGrossUnder, engSave, saveTotal, bldRate0,
     projCF, eqCF, rev, profit, opcost, interest, adjTax, surtax, vatPay, T, bi, faOrig, depAnnual, faNetEnd, idcT, A,
     IV, inputVat, wc,
   };
@@ -595,6 +615,7 @@ function readParams(){
     loanRatio:num('p_loanratio'), loanRate:num('p_loanrate'),
     ic1:num('p_ic1'), statusRent:num('p_statusrent'),
     kShang:num('p_kshang'), growth:num('p_growth'), contRate:num('p_contg'),
+    kBare:num('p_bare'),
     jlScale:1.0,
     area:{H:12209,C:4000,Z:8000,Y:16577},
     landUnit:{H:1.2,C:1.2,Z:1.2,Y:1.2},
@@ -720,6 +741,22 @@ function recalc(){
   $('k_fnpv1').className='v '+(R.fnpv>=0?'pass':'fail');
   $('k_fnpv1_s').textContent='按 Ic '+fmtP(P.ic1,1)+' 折现（正＝赚 负＝亏）';
 
+  // 出售安排卡：售价下方成本构成参考（楼面地价＋毛坯建安＋随售地下摊）
+  {
+    const landFM=12000;   // 补差后全额楼面地价（商服 1.2 万/㎡，与补缴口径一致）
+    const underSharePer=P.prices.under*21920/78286;   // 每㎡地上建面分摊的随售地下作价
+    const bldBare=R.bldRate0*P.kBare*10000;   // 万元/㎡ → 元/㎡
+    const priceRefs={H:'p_ph',C:'p_pc',Z:'p_pz',Y:'p_py'};
+    const priceIds={H:'ref_ph',C:'ref_pc',Z:'ref_pz',Y:'ref_py'};
+    for(const u of ['H','C','Z','Y']){
+      const price=parseFloat($(priceRefs[u]).value);
+      const ref=landFM+bldBare+underSharePer;
+      const prem=price-ref;
+      const pct=(prem/ref*100).toFixed(0);
+      $(priceIds[u]).innerHTML=`成本构成：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>${prem>=0?`（当前售价溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡，＋${pct}%</b>）`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
+    }
+  }
+
   // 补地价摘要（出售安排卡）
   const soldList=['H','C','Z','Y'].filter(u=>P.sold[u]);
   if(soldList.length){
@@ -790,6 +827,9 @@ function recalc(){
     t3+=`<tr><td class="l">出售毛收入——地上部分（不含税）</td><td>${fmt(soldList.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0))} 万</td></tr>`;
     t3+=`<tr><td class="l">随售地下室作价（按地上面积比例分摊）</td><td>${fmt(R.saleGross-soldList.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0))} 万</td></tr>`;
     t3+=`<tr><td class="l">出售毛收入合计（地上＋随售地下）</td><td>${fmt(R.saleGross)} 万</td></tr>`;
+    const premTotal=R.saleGrossUp+R.saleGrossUnder-R.saleCost;
+    t3+=`<tr><td class="l">出售账面成本（毛坯口径：地价＋建安＋随售地下）</td><td>−${fmt(R.saleCost)} 万</td></tr>`;
+    t3+=`<tr><td class="l">出售溢价（毛收入−账面成本）</td><td class="${premTotal>=0?'pos':'neg'}">${premTotal>=0?'+':''}${fmt(premTotal)} 万${R.saleCostFull>0?`（毛坯交付较精装省投资 ${fmt(R.saveTotal)} 万）`:''}</td></tr>`;
     t3+=`<tr><td class="l">土地增值税</td><td>−${fmt(R.lat)} 万</td></tr>`;
     t3+=`<tr><td class="l">补缴土地出让金差额</td><td>−${fmt(R.topup)} 万</td></tr>`;
     t3+=`<tr><td class="l">出售增值税</td><td>−${fmt(R.saleGross*0.09)} 万</td></tr>`;
@@ -916,7 +956,7 @@ const SLIDERS=[
   ['load1','v_load1',true],['load2','v_load2',true],['load3','v_load3',true],
   ['c_wagepp','v_c_wagepp'],['c_wagey','v_c_wagey'],['c_prop','v_c_prop',true],['c_mgmt','v_c_mgmt',true],['c_mktg','v_c_mktg',true],['c_other','v_c_other',true],['c_rep','v_c_rep',true],['c_insur','v_c_insur',true],
   ['p_loanratio','v_loanratio',true],['p_loanrate','v_loanrate',true],['p_ic1','v_ic1',true],['p_statusrent','v_statusrent'],
-  ['u_under','v_u_under'],['p_under','v_p_under'],
+  ['u_under','v_u_under'],['p_under','v_p_under'],['p_bare','v_bare',true],
 ];
 for(const [sid,lid,isPct] of SLIDERS){
   const s=$(sid);
