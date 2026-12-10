@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="referrer" content="no-referrer">
-<title>梅宾地块卖房盘活测算工具 v7</title>
+<title>梅宾地块卖房盘活测算工具 v7.3</title>
 <script>
 /* 防嵌入：只允许顶层窗口与 GitHub Pages 域内访问 */
 (function(){
@@ -111,7 +111,7 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 </head>
 <body>
 <div class="wrap">
-<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v7</span></h1>
+<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v7.3</span></h1>
 <div class="sub">测算口径与 2026 年 12 月 1 日版经济测算表一脉相承（四项核心指标经复核偏差为零）· 土地出让金先按政策折缴、出售时补足差额 · 供有林集团董事会决策参考 · 2026 年 12 月 9 日</div>
 <div style="background:linear-gradient(90deg,#fdf3f1,#f9ebe9);border:1.5px solid #e4a39c;border-radius:10px;padding:9px 16px;margin-bottom:16px;font-size:12.5px;color:#7a1d16;line-height:1.85;box-shadow:0 1px 2px rgba(169,50,38,.05)">
 <b>重要提示：</b>以下四项口径尚未取得书面确认，本工具测算结果属「口径待定」性质，仅供有林集团董事会决策参考，请勿直接对外引用——
@@ -150,21 +150,21 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <div class="hint" style="margin:-4px 0 8px">出售前须补缴土地出让金差额（＝出售面积×全额楼面地价×(1−商服折减系数)），勾选后实时显示在下方</div>
 <div id="topup_summary" class="note" style="margin:0 0 10px"></div>
 <div class="sld"><label>酒店售价 <span class="val" id="v_ph"></span> 元/㎡</label>
-<input type="range" id="p_ph" min="5000" max="60000" step="500" value="13000">
+<input type="range" id="p_ph" min="5000" max="60000" step="500" value="23000">
 <div class="hint" id="ref_ph"></div></div>
 <div class="sld"><label>会议中心（路演中心）售价 <span class="val" id="v_pc"></span> 元/㎡</label>
-<input type="range" id="p_pc" min="5000" max="60000" step="500" value="10000">
+<input type="range" id="p_pc" min="5000" max="60000" step="500" value="23000">
 <div class="hint" id="ref_pc"></div></div>
 <div class="sld"><label>细胞总部售价 <span class="val" id="v_pz"></span> 元/㎡</label>
-<input type="range" id="p_pz" min="5000" max="60000" step="500" value="18000">
+<input type="range" id="p_pz" min="5000" max="60000" step="500" value="21500">
 <div class="hint" id="ref_pz"></div></div>
 <div class="sld"><label>银龄汇售价 <span class="val" id="v_py"></span> 元/㎡</label>
-<input type="range" id="p_py" min="5000" max="60000" step="500" value="10000">
+<input type="range" id="p_py" min="5000" max="60000" step="500" value="21000">
 <div class="hint">按收益法反算：年租金 940 元/㎡·年 ÷ 资本化率 7% ≈ 13,400 元/㎡，参考商业裙楼流动性折价取 10,000</div>
 <div class="hint" id="ref_py"></div></div>
 <div class="sld"><label>出售部分毛坯交付 · 建安按 <span class="val" id="v_bare"></span> 计</label>
 <input type="range" id="p_bare" min="0.5" max="1" step="0.05" value="0.85"><div class="hint">出售部分毛坯交付，精装、医用专项、声光电等后期投入由买方承担——售出面积建安按此系数折减，同步降低建设投资与出售账面成本</div></div>
-<div class="hint" style="margin-bottom:6px">默认售价按市场调研设定：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城），京溪非核心区位按 8 折取总部 18,000；整栋酒店按收益法 13,000；会议中心单一功能折价 10,000。各售价下方的成本构成参考＝楼面地价＋毛坯建安＋随售地下分摊，售价高于参考值即为溢价出售。</div>
+<div class="hint" style="margin-bottom:6px">默认售价按<b>成本加成 5%（微利口径）</b>设定：各物业成本参考（楼面地价＋毛坯建安＋随售地下分摊）×1.05，取整到 500 元档——酒店/会议 23,000、总部 21,500、银龄汇 21,000。如需对照市场价：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城）、京溪区位约 18,000；整栋酒店收益法约 13,000——按微利口径定价普遍高于当前市场成交价，实际谈判可下探但不应低于成本参考。</div>
 <div class="sld"><label>随售地下室作价 <span class="val" id="v_p_under"></span> 元/㎡</label>
 <input type="range" id="p_under" min="0" max="15000" step="500" value="6000"><div class="hint">出售单元按地上面积比例分摊地下面积（分摊比 21,920÷78,286≈28%）；作价参考白云区产权车位 20 万/泊 ÷ 33.5㎡/泊 ≈ 6,000 元/㎡（天河一手车位 20.8—23.8 万、白云个案 13—15 万）</div></div>
 <div class="check"><input type="checkbox" id="c_h"><label for="c_h" style="margin:0">卖酒店（12,209㎡）</label></div>
@@ -776,9 +776,10 @@ function recalc(){
       const price=parseFloat($(priceRefs[u]).value);
       const bldBare=unitUp[u]*P.kBare;
       const ref=landFM+bldBare+underSharePer;
+      const micro=Math.round(ref*1.05/500)*500;   // 微利定价＝成本×1.05（取整到 500 元档）
       const prem=price-ref;
       const pct=(prem/ref*100).toFixed(0);
-      $(priceIds[u]).innerHTML=`成本构成（${unitNames[u]}单方 ${fmt(unitUp[u])}×${fmt(P.kBare*100,0)}%）：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>${prem>=0?`（当前售价溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡，＋${pct}%</b>）`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
+      $(priceIds[u]).innerHTML=`成本构成（${unitNames[u]}单方 ${fmt(unitUp[u])}×${fmt(P.kBare*100,0)}%）：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>；微利定价＝成本×1.05≈ <b style="color:#946200">${fmt(micro)} 元/㎡</b>（当前默认）${prem>=0?`，较成本溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡（＋${pct}%）</b>`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
     }
   }
 
