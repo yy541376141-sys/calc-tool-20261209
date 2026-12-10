@@ -539,10 +539,11 @@ function runModel(P){
   // 折旧
   const dep=Array(T+1).fill(0);
   for(let t=4;t<=T;t++) dep[t]=(soldUnits.length?faOrig*(1-soldAreaGFA/78286):faOrig)*0.95/40;   // 折旧按地上出售比例剔除（地下随售转出）
-  // 出售损益（账面成本＝地上地价＋地上建安（毛坯口径）＋分摊地下建安）
-  const bldRate0=(IV0.buildInvest-P.land-P.under.area*P.under.up/10000)/78286;   // 精装口径地上单方（含二类费预备费摊入）
+  // 出售损益（账面成本＝地上地价＋该物业地上建安（毛坯口径，按各候选自己的单方）＋分摊地下建安）
+  const bldRate0=(IV0.buildInvest-P.land-P.under.area*P.under.up/10000)/78286;   // 精装口径平均单方（含二类费预备费摊入，对照用）
+  const unitUpMap={H:P.units.hotel.up,C:P.units.hotel.up,Z:P.units.zb.up,Y:P.units.ylh.up};   // 各候选自己的单方（会议在酒店楼内）
   let saleCost=0;
-  for(const u of soldUnits) saleCost+=P.area[u]*(P.landUnit[u]+bldRate0*P.kBare);
+  for(const u of soldUnits) saleCost+=P.area[u]*(P.landUnit[u]+unitUpMap[u]*P.kBare/10000);
   if(soldUnits.length) saleCost+=soldUnderArea*P.under.up/10000;   // 随售地下建安成本
   const saleCostFull=soldUnits.length?saleCost+engSave*(1+feeRatio):0;   // 若精装交付的账面成本（对照用）
   const saleGrossUp=soldUnits.length?soldUnits.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0):0;   // 地上毛收入
@@ -762,19 +763,22 @@ function recalc(){
   $('k_fnpv1').className='v '+(R.fnpv>=0?'pass':'fail');
   $('k_fnpv1_s').textContent='按 Ic '+fmtP(P.ic1,1)+' 折现（正＝赚 负＝亏）';
 
-  // 出售安排卡：售价下方成本构成参考（楼面地价＋毛坯建安＋随售地下摊）
+  // 出售安排卡：售价下方成本构成参考（楼面地价＋该物业毛坯建安＋随售地下摊，逐物业单方联动）
   {
     const landFM=12000;   // 补差后全额楼面地价（商服 1.2 万/㎡，与补缴口径一致）
     const underSharePer=P.prices.under*21920/78286;   // 每㎡地上建面分摊的随售地下作价
-    const bldBare=R.bldRate0*P.kBare*10000;   // 万元/㎡ → 元/㎡
+    // 各候选自己的地上单方造价（会议中心在酒店楼内，与酒店同单方）
+    const unitUp={H:P.units.hotel.up,C:P.units.hotel.up,Z:P.units.zb.up,Y:P.units.ylh.up};
     const priceRefs={H:'p_ph',C:'p_pc',Z:'p_pz',Y:'p_py'};
     const priceIds={H:'ref_ph',C:'ref_pc',Z:'ref_pz',Y:'ref_py'};
+    const unitNames={H:'酒店楼（含会议）',C:'酒店楼（含会议）',Z:'细胞总部',Y:'银龄汇'};
     for(const u of ['H','C','Z','Y']){
       const price=parseFloat($(priceRefs[u]).value);
+      const bldBare=unitUp[u]*P.kBare;
       const ref=landFM+bldBare+underSharePer;
       const prem=price-ref;
       const pct=(prem/ref*100).toFixed(0);
-      $(priceIds[u]).innerHTML=`成本构成：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>${prem>=0?`（当前售价溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡，＋${pct}%</b>）`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
+      $(priceIds[u]).innerHTML=`成本构成（${unitNames[u]}单方 ${fmt(unitUp[u])}×${fmt(P.kBare*100,0)}%）：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>${prem>=0?`（当前售价溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡，＋${pct}%</b>）`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
     }
   }
 
@@ -893,20 +897,19 @@ function recalc(){
   for(const c of rec.combos){
     const nm=Object.keys(c.sold).filter(u=>c.sold[u]).map(u=>names[u]);
     if(!nm.length)continue;
+    const probe=price=>runModel({...P,sold:c.sold,prices:{...P.prices,H:price,C:price,Z:price,Y:price}});
     let lo=3000,hi=200000,ok1=false;
     for(let i=0;i<60;i++){
       const mid=(lo+hi)/2;
-      const rr=runModel({...P,sold:c.sold,prices:{H:mid,C:mid,Z:mid,Y:mid}});
-      if(rr.firr<P.ic1)lo=mid;else hi=mid;
+      if(probe(mid).firr<P.ic1)lo=mid;else hi=mid;
     }
-    if(runModel({...P,sold:c.sold,prices:{H:200000,C:200000,Z:200000,Y:200000}}).firr<P.ic1)ok1=false;else ok1=true;
+    if(probe(200000).firr<P.ic1)ok1=false;else ok1=true;
     let lo2=3000,hi2=200000;
     for(let i=0;i<60;i++){
       const mid=(lo2+hi2)/2;
-      const rr=runModel({...P,sold:c.sold,prices:{H:mid,C:mid,Z:mid,Y:mid}});
-      if(rr.firr<hold.r.firr)lo2=mid;else hi2=mid;
+      if(probe(mid).firr<hold.r.firr)lo2=mid;else hi2=mid;
     }
-    t6+=`<tr><td class="l">${nm.join('＋')}</td><td>${ok1?fmt(lo):'>200,000（不可达）'}</td><td>${fmt(lo2)}</td></tr>`;
+    t6+=`<tr><td class="l">${nm.join('＋')}</td><td>${!ok1?'>200,000（不可达）':(lo<3100?'任意售价均达标':fmt(lo))}</td><td>${lo2<3100?'—（低价出售仍更优）':fmt(lo2)}</td></tr>`;
   }
   t6+='</table><div class="mini">说明：边际中性售价＝卖与不卖收益率恰好打平时的售价，低于这个价格出售就不如不出售。</div>';
   $('t_crit').innerHTML=t6;
