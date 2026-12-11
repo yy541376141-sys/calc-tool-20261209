@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="referrer" content="no-referrer">
-<title>梅宾地块卖房盘活测算工具 v7.3</title>
+<title>梅宾地块卖房盘活测算工具 v7.7</title>
 <script>
 /* 防嵌入：只允许顶层窗口与 GitHub Pages 域内访问 */
 (function(){
@@ -111,8 +111,8 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 </head>
 <body>
 <div class="wrap">
-<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v7.3</span></h1>
-<div class="sub">测算口径与 2026 年 12 月 1 日版经济测算表一脉相承（四项核心指标经复核偏差为零）· 土地出让金先按政策折缴、出售时补足差额 · 供有林集团董事会决策参考 · 2026 年 12 月 9 日</div>
+<h1>梅宾地块卖房盘活测算工具 <span style="font-size:12px;color:var(--sub);font-weight:400">v7.7</span></h1>
+<div class="sub">土地出让金先按政策折缴、出售时补足差额 · 供有林集团董事会决策参考 · 2026 年 12 月 11 日</div>
 <div style="background:linear-gradient(90deg,#fdf3f1,#f9ebe9);border:1.5px solid #e4a39c;border-radius:10px;padding:9px 16px;margin-bottom:16px;font-size:12.5px;color:#7a1d16;line-height:1.85;box-shadow:0 1px 2px rgba(169,50,38,.05)">
 <b>重要提示：</b>以下四项口径尚未取得书面确认，本工具测算结果属「口径待定」性质，仅供有林集团董事会决策参考，请勿直接对外引用——
 一、基准收益率（本工具暂按 2.30% 计算，最终以董事会认定为准）；
@@ -127,21 +127,23 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <div class="card">
 <h2>① 建设投资（单方造价 × 面积）</h2>
 <div class="sld"><label>国际医疗 19,500㎡ · 单方 <span class="val" id="v_u_med"></span> 元/㎡</label>
-<input type="range" id="u_med" min="4000" max="20000" step="100" value="9110"></div>
-<div class="sld"><label>酒店（含会议）16,209㎡ · 单方 <span class="val" id="v_u_hotel"></span> 元/㎡</label>
-<input type="range" id="u_hotel" min="4000" max="20000" step="100" value="9490"></div>
-<div class="sld"><label>银龄汇 16,577㎡ · 单方 <span class="val" id="v_u_ylh"></span> 元/㎡</label>
-<input type="range" id="u_ylh" min="4000" max="20000" step="100" value="7592"></div>
-<div class="sld"><label>成果转化 10,000㎡ · 单方 <span class="val" id="v_u_cg"></span> 元/㎡</label>
-<input type="range" id="u_cg" min="4000" max="20000" step="100" value="6073"></div>
+<input type="range" id="u_med" min="4000" max="20000" step="10" value="6000"></div>
+<div class="sld"><label>酒店 12,209㎡ · 单方 <span class="val" id="v_u_hotel"></span> 元/㎡</label>
+<input type="range" id="u_hotel" min="4000" max="20000" step="10" value="6500"></div>
+<div class="sld"><label>学术会议中心 2,500㎡ · 单方 <span class="val" id="v_u_conf"></span> 元/㎡</label>
+<input type="range" id="u_conf" min="4000" max="20000" step="100" value="9000"></div>
+<div class="sld"><label>银龄汇商业（可售 14,577㎡）· 单方 <span class="val" id="v_u_ylh"></span> 元/㎡</label>
+<input type="range" id="u_ylh" min="4000" max="20000" step="1" value="6800"><div class="hint">自持 2,000㎡ 按精装 8,800 元/㎡ 另计</div></div>
+<div class="sld"><label>成果转化 11,500㎡ · 单方 <span class="val" id="v_u_cg"></span> 元/㎡</label>
+<input type="range" id="u_cg" min="4000" max="20000" step="1" value="7000"></div>
 <div class="sld"><label>细胞总部 8,000㎡ · 单方 <span class="val" id="v_u_zb"></span> 元/㎡</label>
-<input type="range" id="u_zb" min="4000" max="20000" step="100" value="7971"></div>
+<input type="range" id="u_zb" min="4000" max="20000" step="1" value="6000"></div>
 <div class="sld"><label>康养康复 8,000㎡ · 单方 <span class="val" id="v_u_kang"></span> 元/㎡</label>
-<input type="range" id="u_kang" min="4000" max="20000" step="100" value="6833"></div>
-<div class="sld"><label>地下室 21,920㎡ · 建安单方 <span class="val" id="v_u_under"></span> 元/㎡</label>
-<input type="range" id="u_under" min="2000" max="8000" step="100" value="4500"><div class="hint">地下土建（车库/人防/设备房）；车位 655 泊</div></div>
-<div class="sld"><label>出让环节实缴地价（先折后补）<span class="val" id="v_land"></span> 万元</label>
-<input type="range" id="p_land" min="30000" max="110000" step="500" value="65001"><div class="hint">商服 0.7／福利 0.5 折后＋契税</div></div>
+<input type="range" id="u_kang" min="4000" max="20000" step="1" value="10000"></div>
+<div class="sld"><label>地下室 <span class="val" id="v_ug"></span> ㎡ · 建安单方 <span class="val" id="v_u_under"></span> 元/㎡</label>
+<input type="range" id="u_under" min="2000" max="8000" step="100" value="6500"><div class="hint">地下土建（车库/人防/设备房）；车位 <span id="v_parkn"></span> 泊＝地上 <span id="v_parkg"></span> 泊＋地下 <span id="v_parku"></span> 泊，按各业态面积依配建指标测算、地下按 40㎡/泊 推算，最终以设计院核定为准</div></div>
+<div class="sld"><label>地上出让环节实缴地价（含契税）<span class="val" id="v_land"></span> 万元</label>
+<input type="range" id="p_land" min="30000" max="110000" step="25" value="64725"><div class="hint">商服 0.7／福利 0.5 折后＋契税；另有地下用地费 <span id="v_underland"></span> 万元随地下室面积联动计入</div></div>
 <div id="invest_summary" class="note" style="margin-top:10px"></div>
 </div>
 
@@ -150,27 +152,25 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <div class="hint" style="margin:-4px 0 8px">出售前须补缴土地出让金差额（＝出售面积×全额楼面地价×(1−商服折减系数)），勾选后实时显示在下方</div>
 <div id="topup_summary" class="note" style="margin:0 0 10px"></div>
 <div class="sld"><label>酒店售价 <span class="val" id="v_ph"></span> 元/㎡</label>
-<input type="range" id="p_ph" min="5000" max="60000" step="500" value="23000">
+<input type="range" id="p_ph" min="5000" max="60000" step="500" value="22500">
 <div class="hint" id="ref_ph"></div></div>
 <div class="sld"><label>会议中心（路演中心）售价 <span class="val" id="v_pc"></span> 元/㎡</label>
-<input type="range" id="p_pc" min="5000" max="60000" step="500" value="23000">
+<input type="range" id="p_pc" min="5000" max="60000" step="500" value="25000">
 <div class="hint" id="ref_pc"></div></div>
 <div class="sld"><label>细胞总部售价 <span class="val" id="v_pz"></span> 元/㎡</label>
 <input type="range" id="p_pz" min="5000" max="60000" step="500" value="21500">
 <div class="hint" id="ref_pz"></div></div>
-<div class="sld"><label>银龄汇售价 <span class="val" id="v_py"></span> 元/㎡</label>
-<input type="range" id="p_py" min="5000" max="60000" step="500" value="21000">
+<div class="sld"><label>商业商场售价 <span class="val" id="v_py"></span> 元/㎡</label>
+<input type="range" id="p_py" min="5000" max="60000" step="500" value="22500">
 <div class="hint">按收益法反算：年租金 940 元/㎡·年 ÷ 资本化率 7% ≈ 13,400 元/㎡，参考商业裙楼流动性折价取 10,000</div>
 <div class="hint" id="ref_py"></div></div>
-<div class="sld"><label>出售部分毛坯交付 · 建安按 <span class="val" id="v_bare"></span> 计</label>
-<input type="range" id="p_bare" min="0.5" max="1" step="0.05" value="0.85"><div class="hint">出售部分毛坯交付，精装、医用专项、声光电等后期投入由买方承担——售出面积建安按此系数折减，同步降低建设投资与出售账面成本</div></div>
-<div class="hint" style="margin-bottom:6px">默认售价按<b>成本加成 5%（微利口径）</b>设定：各物业成本参考（楼面地价＋毛坯建安＋随售地下分摊）×1.05，取整到 500 元档——酒店/会议 23,000、总部 21,500、银龄汇 21,000。如需对照市场价：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城）、京溪区位约 18,000；整栋酒店收益法约 13,000——按微利口径定价普遍高于当前市场成交价，实际谈判可下探但不应低于成本参考。</div>
+<div class="hint" style="margin-bottom:6px">默认售价按<b>成本加成 10%</b>设定：各物业成本参考（楼面地价＋毛坯建安＋随售地下分摊）×1.10，取整到 500 元档——酒店 22,500（较成本溢价 11.0%）、会议中心 25,000（9.8%）、总部 21,500（8.7%）、商业商场 22,500（9.4%）。如需对照市场价：写字楼全市二手均价 22,625 元/㎡（2026-09，58 同城）、京溪区位约 18,000；整栋酒店收益法约 13,000——按成本加成定价普遍高于当前市场成交价，实际谈判可下探但不应低于成本参考。</div>
 <div class="sld"><label>随售地下室作价 <span class="val" id="v_p_under"></span> 元/㎡</label>
-<input type="range" id="p_under" min="0" max="15000" step="500" value="6000"><div class="hint">出售单元按地上面积比例分摊地下面积（分摊比 21,920÷78,286≈28%）；作价参考白云区产权车位 20 万/泊 ÷ 33.5㎡/泊 ≈ 6,000 元/㎡（天河一手车位 20.8—23.8 万、白云个案 13—15 万）</div></div>
-<div class="check"><input type="checkbox" id="c_h"><label for="c_h" style="margin:0">卖酒店（12,209㎡）</label></div>
-<div class="check"><input type="checkbox" id="c_c"><label for="c_c" style="margin:0">卖学术会议中心/路演中心（4,000㎡）</label></div>
+<input type="range" id="p_under" min="0" max="15000" step="500" value="6000"><div class="hint">出售单元按地上面积比例分摊地下面积（分摊比 <span id="v_share"></span>）；作价参考白云区产权车位 20 万/泊 ÷ 33.5㎡/泊 ≈ 6,000 元/㎡（天河一手车位 20.8—23.8 万、白云个案 13—15 万）</div></div>
+<div class="check"><input type="checkbox" id="c_h" checked><label for="c_h" style="margin:0">卖酒店（12,209㎡）</label></div>
+<div class="check"><input type="checkbox" id="c_c" checked><label for="c_c" style="margin:0">卖学术会议中心/路演中心（2,500㎡）</label></div>
 <div class="check"><input type="checkbox" id="c_z" checked><label for="c_z" style="margin:0">卖上海细胞总部（8,000㎡）</label></div>
-<div class="check"><input type="checkbox" id="c_y"><label for="c_y" style="margin:0">卖银龄汇商业部分（16,577㎡）</label></div>
+<div class="check"><input type="checkbox" id="c_y" checked><label for="c_y" style="margin:0">卖商业商场（14,577㎡；银龄汇自持 2,000㎡ 不售）</label></div>
 <div class="check"><input type="checkbox" id="c_hqrent" checked><label for="c_hqrent" style="margin:0">总部不出售时自用出租</label></div>
 </div>
 
@@ -178,25 +178,25 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <h2>③ 运营收入（达产年 · 计算逻辑全部展开）</h2>
 <details open>
 <summary>出租类（单方租金 × 面积 × 出租率）</summary>
-<div class="sld"><label>成果转化出租 · <span class="val" id="v_r_cgrent"></span> 元/㎡·年（<span id="m_r_cgrent"></span> 元/㎡·月）× 10,000㎡</label>
+<div class="sld"><label>成果转化出租 · <span class="val" id="v_r_cgrent"></span> 元/㎡·年（<span id="m_r_cgrent"></span> 元/㎡·月）× 11,500㎡</label>
 <input type="range" id="r_cgrent" min="300" max="2000" step="20" value="960"></div>
-<div class="sld"><label>银龄汇商业出租 · <span class="val" id="v_r_ylhrent"></span> 元/㎡·年（<span id="m_r_ylhrent"></span> 元/㎡·月）× 16,577㎡</label>
+<div class="sld"><label>银龄汇商业出租（含自持 2,000㎡）· <span class="val" id="v_r_ylhrent"></span> 元/㎡·年（<span id="m_r_ylhrent"></span> 元/㎡·月）× 16,577㎡</label>
 <input type="range" id="r_ylhrent" min="300" max="2000" step="20" value="940"></div>
 <div class="sld"><label>总部出租（不出售时）· <span class="val" id="v_r_hqrent2"></span> 元/㎡·年（<span id="m_r_hqrent2"></span> 元/㎡·月）× 8,000㎡</label>
 <input type="range" id="r_hqrent2" min="300" max="2000" step="20" value="960"></div>
-<div class="sld"><label>车位充电桩 · <span class="val" id="v_r_parkfee"></span> 元/泊·年（<span id="m_r_parkfee"></span> 元/泊·月）× 655 泊</label>
+<div class="sld"><label>车位充电桩 · <span class="val" id="v_r_parkfee"></span> 元/泊·年（<span id="m_r_parkfee"></span> 元/泊·月）× <span id="m_parkn"></span> 泊</label>
 <input type="range" id="r_parkfee" min="2000" max="20000" step="250" value="8250"></div>
 </details>
 <details>
 <summary>合作运营类（组成逻辑）</summary>
 <div class="sld"><label>酒店委托运营 · 委托方分成 <span class="val" id="v_r_hotelrev"></span> 万元/年</label>
-<input type="range" id="r_hotelrev" min="500" max="6000" step="50" value="2559"><div class="hint">＝酒店总营收×分成率，委托运营、业主不承担经营成本</div></div>
+<input type="range" id="r_hotelrev" min="500" max="6000" step="1" value="2559"><div class="hint">＝酒店总营收×分成率，委托运营、业主不承担经营成本</div></div>
 <div class="sld"><label>学术会议中心运营 · 分成 <span class="val" id="v_r_confrev"></span> 万元/年</label>
-<input type="range" id="r_confrev" min="100" max="3000" step="20" value="841"><div class="hint">＝会议/路演场地收入×分成率</div></div>
-<div class="sld"><label>国际医疗 · 保底租金 <span class="val" id="v_r_medbase"></span> 万元/年</label>
-<input type="range" id="r_medbase" min="500" max="8000" step="100" value="3800"><div class="hint">保底租金（原口径含营收分成，如需拆分可下调保底、上调分成）</div></div>
-<div class="sld"><label>国际医疗 · 营收分成（GM 口径）<span class="val" id="v_r_medshare"></span> 万元/年</label>
-<input type="range" id="r_medshare" min="0" max="5000" step="100" value="0"><div class="hint">默认 0（分成并入保底口径）；有实际分成条款时填</div></div>
+<input type="range" id="r_confrev" min="100" max="3000" step="1" value="841"><div class="hint">＝会议/路演场地收入×分成率</div></div>
+<div class="sld"><label>国际医疗保底租金 · <span class="val" id="v_r_medbase"></span> 元/㎡·月 × <span id="m_medarea"></span> ㎡</label>
+<input type="range" id="r_medbase" min="20" max="150" step="5" value="60"><div class="hint">按医院业态承受力取值（低于商业租金 80 元/㎡·月）；年保底 <span id="m_medbase_amt"></span> 万元</div></div>
+<div class="sld"><label>国际医疗医院净利率 · <span class="val" id="v_r_medshare"></span> %（分成 10%、第 <span id="m_medstart"></span> 年起）</label>
+<input type="range" id="r_medshare" min="4" max="15" step="0.5" value="8"><div class="hint">医院收入＝综合医院单床收入基数 135 万/床·年 × 3 倍 × 150 床＝<span id="m_medrev"></span> 万元/年；净利 <span id="m_medprofit"></span> 万/年，我方按 10% 股份分得 <span id="m_medshare_amt"></span> 万/年（经审计净利润口径，前 5 年亏损记 0）</div></div>
 <div class="sld"><label>康养床位月费 · <span class="val" id="v_r_kangfee"></span> 元/床·月（<span id="m_r_kangfee"></span> 万/床·年）× 100 床</label>
 <input type="range" id="r_kangfee" min="1" max="6" step="0.1" value="3"><div class="hint">自营口径：满租 100 床×3 万/床·月＝3,600 万/年；随出租率爬坡。成本按下方康养自营成本单列计算</div></div>
 </details>
@@ -230,7 +230,7 @@ summary{font-size:13px;color:var(--pri);cursor:pointer;padding:6px 0}
 <div class="sld"><label>其他运营 · 营业收入× <span class="val" id="v_c_other"></span></label>
 <input type="range" id="c_other" min="0" max="0.20" step="0.005" value="0.085"></div>
 <div class="sld"><label>维修维护 · 建设投资× <span class="val" id="v_c_rep"></span></label>
-<input type="range" id="c_rep" min="0.002" max="0.015" step="0.001" value="0.0045"></div>
+<input type="range" id="c_rep" min="0.002" max="0.015" step="0.0005" value="0.0045"></div>
 <div class="sld"><label>保险安保 · 建设投资× <span class="val" id="v_c_insur"></span></label>
 <input type="range" id="c_insur" min="0.0005" max="0.005" step="0.0005" value="0.0015"></div>
 </div>
@@ -403,6 +403,26 @@ function irr(cf){
 const npv=(r,cf)=>cf.reduce((s,c,i)=>s+c/Math.pow(1+r,i+1),0);
 function annuity(P,r,n){return P<=0?0:(Math.abs(r)<1e-12?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1));}
 
+// ================= 面积与停车常量（2026-12-10 口径定案，单一数据源） =================
+// 地上计容 78,286㎡ 守恒：med＋hotel＋conf＋ylh＋cg＋zb＋kang
+const A_MED=19500, A_HOTEL=12209, A_CONF=2500, A_YLH=16577, A_CG=11500, A_ZB=8000, A_KANG=8000;
+const A_SELF=2000;                  // 银龄汇自持面积（不出售，出租保留）
+const A_3F=A_HOTEL+A_CONF;          // 3# 楼合计（酒店＋学术会议中心）
+const A_YLH_SALE=A_YLH-A_SELF;      // 商业商场可售面积
+const GFA_TOTAL=A_MED+A_3F+A_YLH+A_CG+A_ZB+A_KANG;   // 78,286
+// 车位配建指标（穗规划资源规字〔2023〕5 号，二类区，泊/100㎡）：商务办公 0.8／其他医院 1.1／疗养院 0.5／商业 0.8／酒店 0.4／展览馆类 0.8
+const PARK_RATE={med:1.1,hotel:0.4,conf:0.8,ylh:0.8,cg:0.8,zb:0.8,kang:0.5};
+const PARK_GROUND=35;               // 地上车位（沿用旧可研，设计院核定后更新）
+const PARK_UG_M2=40;                // 地下室每泊位建筑面积（《车库建筑设计规范》JGJ100-2015）
+const UNDER_LAND_UNIT=122.231;      // 地下出让金实缴均价（元/㎡：负一层 1,955.7×10%＋负二层 977.85×5%，分层各半）
+const YLH_SELF_UP=8800;             // 银龄汇自持部分精装单方（元/㎡）
+// 国际医疗医院经营账（2026-12-10 口径，外部数据锚：中心城市三级综合医院床均收入 150-200 万/年，取广州三甲档中值）
+const MED_BEDS=150;                 // 国际医疗床位数
+const MED_BASE=135;                 // 综合医院单床年收入基数（万/床·年，敏感性 120-150）
+const MED_MULT=3;                   // 国际医疗收入倍数（行业 3-5 倍，保守取下限）
+const MED_SHARE_PCT=0.10;           // 我方股份分成比例（上海细胞主导运营）
+const MED_SHARE_START=6;            // 分成起始年（运营第 6 年，前 5 年亏损）
+
 // ================= 引擎 v4（投资链路重构：单方×面积→二类费→预备费→IDC→总投资；成本科目化；出租率；单Ic） =================
 // 504号管理费分档（fee=rate×base+intercept，base=工程费+其他费+预备费，联立解）
 function mgmtFee(c, S, r){
@@ -432,7 +452,9 @@ function tblInterp(table,x){
 function calcInvest(P){
   // 单方造价×面积 → 工程费（地上六业态＋地下室）
   const S=P.units.med.area*P.units.med.up/10000 + P.units.hotel.area*P.units.hotel.up/10000
-        + P.units.ylh.area*P.units.ylh.up/10000 + P.units.cg.area*P.units.cg.up/10000
+        + P.units.conf.area*P.units.conf.up/10000
+        + P.units.ylh.area*P.units.ylh.up/10000 + P.units.ylhSelf.area*P.units.ylhSelf.up/10000
+        + P.units.cg.area*P.units.cg.up/10000
         + P.units.zb.area*P.units.zb.up/10000 + P.units.kang.area*P.units.kang.up/10000
         + P.under.area*P.under.up/10000;
   const r=P.contRate;
@@ -450,24 +472,16 @@ function calcInvest(P){
   const c=jl+sj+kc+zj+st+bx+jy+qz+zb+jy2;
   const mg=mgmtFee(c,S,r);                            // 管理费：财建〔2016〕504号闭式解
   const cont=r*(S+c+mg.fee);                          // 预备费（剔地价）
-  const buildInvest=S+P.land+c+mg.fee+cont;   // 建设投资（含地价）
+  const buildInvest=S+P.land+P.underLand+c+mg.fee+cont;   // 建设投资（含地价：地上实缴＋地下用地费）
   return {S, jl, sj, kc, zj, st, bx, jy:jy+qz+zb+jy2, c, mgmt:mg.fee, cont, buildInvest, part2Total:c+mg.fee};
 }
 function runModel(P){
   const cy=3, nOp=P.opYears, T=cy+nOp;
   const IV0=calcInvest(P);
-  // 出售部分毛坯交付：售出面积建安按 kBare 折减，二类费预备费按同比例联动
-  const soldHotelArea=(P.sold.H?12209:0)+(P.sold.C?4000:0);
-  let engSave=0;
-  if(soldHotelArea) engSave+=soldHotelArea*P.units.hotel.up*(1-P.kBare)/10000;
-  if(P.sold.Z) engSave+=P.units.zb.area*P.units.zb.up*(1-P.kBare)/10000;
-  if(P.sold.Y) engSave+=P.units.ylh.area*P.units.ylh.up*(1-P.kBare)/10000;
-  const feeRatio=(IV0.part2Total+IV0.cont)/IV0.S;   // 二类费＋预备费相对工程费的联动比率
-  const saveTotal=engSave*(1+feeRatio);
-  const IV=engSave>0?{...IV0,S:IV0.S-engSave,cont:IV0.cont-engSave*IV0.cont/IV0.S,part2Total:IV0.part2Total-engSave*IV0.part2Total/IV0.S,buildInvest:IV0.buildInvest-saveTotal,mgmt:IV0.mgmt,jl:IV0.jl,sj:IV0.sj}:{...IV0};
+  const IV={...IV0};
   const bi=IV.buildInvest;
   const soldUnits=['H','C','Z','Y'].filter(u=>P.sold[u]);
-  const GFA=78286, UGA=21920;   // 地上计容 / 地下建筑面积
+  const GFA=GFA_TOTAL, UGA=P.under.area;   // 地上计容 / 地下建筑面积（由车位配建活算）
   // 出售分摊：随售地下面积 = 地上出售面积 × (UGA/GFA)
   const underShareRatio=UGA/GFA;
   const soldAreaGFA=soldUnits.reduce((s,u)=>s+P.area[u],0);
@@ -497,11 +511,12 @@ function runModel(P){
   const rev=Array(T+1).fill(0), outVat=Array(T+1).fill(0);
   const items=[
     ['cg', P.units.cg.area*P.rent.cg/10000, 9],         // 成果转化出租
-    ['ylh',P.units.ylh.area*P.rent.ylh/10000, 9],       // 银龄汇出租
-    ['park',655*P.rent.park/10000, 9],                  // 车位
+    ['ylh',(P.sold.Y?A_SELF:A_YLH)*P.rent.ylh/10000, 9],   // 银龄汇出租（全量 16,577；出售后自持 2,000㎡ 保留出租）
+    ['park',P.park*P.rent.park/10000, 9],               // 车位
     ['hotel',P.rent.hotel, 6],                           // 酒店委托运营分成
     ['conf',P.rent.conf, 6],                             // 会议中心分成
-    ['med',P.rent.medBase+P.rent.medShare, 9],           // 国际医疗保底+分成
+    ['med',P.rent.medBase, 9],                           // 国际医疗保底租金
+    ['medshare',P.rent.medShareInc, 0],                  // 国际医疗 10% 净利分成（第 6 年起，投资收益不计增值税）
     ['kang',P.rent.kang*12*100, 9],                          // 康养自营：万元/床·月×12×100床＝万元/年
     ['hq',P.units.zb.area*P.rent.hq/10000, 9],           // 总部出租
   ];
@@ -509,10 +524,10 @@ function runModel(P){
     const k=t-3, lf=k<=1?P.load[0]:(k===2?P.load[1]:P.load[2]), gf=k<=3?1:Math.pow(1+P.growth,k-3);
     for(const [key,full,vat] of items){
       if((key==='hotel'&&P.sold.H)||(key==='conf'&&P.sold.C)) continue;
-      if(key==='ylh'&&P.sold.Y) continue;
       if(key==='hq'&&P.sold.Z) continue;
       if(key==='hq'&&(!P.hqRentOn||P.units.zb.up<=0)) continue;
-      const amt=full*lf*gf; rev[t]+=amt; outVat[t]+=amt*vat/100;
+      const eff=(key==='medshare')?(t>=MED_SHARE_START?full:0):full;
+      const amt=eff*(key==='medshare'?gf:lf*gf); rev[t]+=amt; outVat[t]+=amt*vat/100;
     }
   }
   // 成本（科目化；康养自营成本单列：变动成本随收入，护理人力含在工资总额内不随出租率折减）
@@ -538,14 +553,12 @@ function runModel(P){
   }
   // 折旧
   const dep=Array(T+1).fill(0);
-  for(let t=4;t<=T;t++) dep[t]=(soldUnits.length?faOrig*(1-soldAreaGFA/78286):faOrig)*0.95/40;   // 折旧按地上出售比例剔除（地下随售转出）
-  // 出售损益（账面成本＝地上地价＋该物业地上建安（毛坯口径，按各候选自己的单方）＋分摊地下建安）
-  const bldRate0=(IV0.buildInvest-P.land-P.under.area*P.under.up/10000)/78286;   // 精装口径平均单方（含二类费预备费摊入，对照用）
-  const unitUpMap={H:P.units.hotel.up,C:P.units.hotel.up,Z:P.units.zb.up,Y:P.units.ylh.up};   // 各候选自己的单方（会议在酒店楼内）
+  for(let t=4;t<=T;t++) dep[t]=(soldUnits.length?faOrig*(1-soldAreaGFA/GFA_TOTAL):faOrig)*0.95/40;   // 折旧按地上出售比例剔除（地下随售转出）
+  // 出售损益（账面成本＝地上地价＋该物业毛坯建安（按各候选自己的单方）＋分摊地下建安）
+  const unitUpMap={H:P.units.hotel.up,C:P.units.conf.up,Z:P.units.zb.up,Y:P.units.ylh.up};
   let saleCost=0;
-  for(const u of soldUnits) saleCost+=P.area[u]*(P.landUnit[u]+unitUpMap[u]*P.kBare/10000);
+  for(const u of soldUnits) saleCost+=P.area[u]*(P.landUnit[u]+unitUpMap[u]/10000);
   if(soldUnits.length) saleCost+=soldUnderArea*P.under.up/10000;   // 随售地下建安成本
-  const saleCostFull=soldUnits.length?saleCost+engSave*(1+feeRatio):0;   // 若精装交付的账面成本（对照用）
   const saleGrossUp=soldUnits.length?soldUnits.reduce((s,u)=>s+P.area[u]*P.prices[u]/10000,0):0;   // 地上毛收入
   const saleGrossUnder=soldUnits.length?soldUnderArea*P.prices.under/10000:0;   // 随售地下作价
   const saleVat=saleGross*0.09, saleSurtax=saleVat*0.12;
@@ -571,7 +584,7 @@ function runModel(P){
   // 期末回收
   let faNetEnd;
   if(!soldUnits.length)faNetEnd=faOrig-depAnnual*nOp;
-  else faNetEnd=faOrig*(1-soldAreaGFA/78286)-dep.slice(4).reduce((a,b)=>a+b,0);
+  else faNetEnd=faOrig*(1-soldAreaGFA/GFA_TOTAL)-dep.slice(4).reduce((a,b)=>a+b,0);
   const wc=2600;
   // 现金流
   const projCF=Array(T+1).fill(0), eqCF=Array(T+1).fill(0);
@@ -597,7 +610,7 @@ function runModel(P){
   return {
     firr:irr(cfP), eqIrr:irr(cfE), fnpv:npv(P.ic1,cfP),
     payback, loanTotal, loanBal4, netProceeds, saleGross, lat, topup, saleGain,
-    saleCost, saleCostFull, saleGrossUp, saleGrossUnder, engSave, saveTotal, bldRate0,
+    saleCost, saleGrossUp, saleGrossUnder,
     projCF, eqCF, rev, profit, opcost, interest, adjTax, surtax, vatPay, T, bi, faOrig, depAnnual, faNetEnd, idcT, A,
     IV, inputVat, wc,
   };
@@ -609,7 +622,7 @@ function recommend(P){
   for(let m=0;m<16;m++){
     const sold={H:!!(m&1),C:!!(m&2),Z:!!(m&4),Y:!!(m&8)};
     const r=runModel({...P,sold});
-    combos.push({sold,r,fnpv:r.fnpv1,firr:r.firr});
+    combos.push({sold,r,fnpv:r.fnpv,firr:r.firr});
   }
   combos.sort((a,b)=>b.fnpv-a.fnpv);
   return {combos,best:combos[0],hold:combos.find(c=>!c.sold.H&&!c.sold.C&&!c.sold.Z&&!c.sold.Y)};
@@ -619,16 +632,28 @@ function recommend(P){
 const $=id=>document.getElementById(id);
 const num=id=>parseFloat($(id).value)||0;
 function readParams(){
-  const area={med:19500,hotel:16209,ylh:16577,cg:10000,zb:8000,kang:8000};
+  // 车位按穗规划资源规字〔2023〕5号配建指标由地上面积活算；地下面积＝地下泊位×40㎡/泊
+  const bays={
+    med:Math.ceil(A_MED*PARK_RATE.med/100), hotel:Math.ceil(A_HOTEL*PARK_RATE.hotel/100),
+    conf:Math.ceil(A_CONF*PARK_RATE.conf/100), ylh:Math.ceil(A_YLH*PARK_RATE.ylh/100),
+    cg:Math.ceil(A_CG*PARK_RATE.cg/100), zb:Math.ceil(A_ZB*PARK_RATE.zb/100),
+    kang:Math.ceil(A_KANG*PARK_RATE.kang/100),
+  };
+  const parkTotal=Object.values(bays).reduce((a,b)=>a+b,0);
+  const parkUnder=Math.max(0,parkTotal-PARK_GROUND);
+  const ugArea=parkUnder*PARK_UG_M2;
   return {
     units:{
-      med:{area:area.med,up:num('u_med')}, hotel:{area:area.hotel,up:num('u_hotel')},
-      ylh:{area:area.ylh,up:num('u_ylh')}, cg:{area:area.cg,up:num('u_cg')},
-      zb:{area:area.zb,up:num('u_zb')}, kang:{area:area.kang,up:num('u_kang')},
+      med:{area:A_MED,up:num('u_med')}, hotel:{area:A_HOTEL,up:num('u_hotel')}, conf:{area:A_CONF,up:num('u_conf')},
+      ylh:{area:A_YLH_SALE,up:num('u_ylh')}, ylhSelf:{area:A_SELF,up:YLH_SELF_UP},
+      cg:{area:A_CG,up:num('u_cg')},
+      zb:{area:A_ZB,up:num('u_zb')}, kang:{area:A_KANG,up:num('u_kang')},
     },
     land:num('p_land'),
-    under:{area:21920,up:num('u_under')},
-    rent:{cg:num('r_cgrent'),ylh:num('r_ylhrent'),park:num('r_parkfee'),hotel:num('r_hotelrev'),conf:num('r_confrev'),medBase:num('r_medbase'),medShare:num('r_medshare'),kang:num('r_kangfee'),hq:num('r_hqrent2')},
+    underLand:ugArea*UNDER_LAND_UNIT*1.03/10000,   // 地下用地费（万元，随地下面积联动）
+    under:{area:ugArea,up:num('u_under')},
+    park:parkTotal, parkUnder:parkUnder, parkGround:PARK_GROUND, parkBays:bays,
+    rent:{cg:num('r_cgrent'),ylh:num('r_ylhrent'),park:num('r_parkfee'),hotel:num('r_hotelrev'),conf:num('r_confrev'),medBase:A_MED*num('r_medbase')*12/10000,medProfit:Math.round(MED_BASE*MED_MULT*MED_BEDS*num('r_medshare')/100),medShareInc:Math.round(MED_BASE*MED_MULT*MED_BEDS*num('r_medshare')/100*MED_SHARE_PCT*10)/10,kang:num('r_kangfee'),hq:num('r_hqrent2')},
     load:[num('load1'),num('load2'),num('load3')],
     cost:{wagePP:num('c_wagepp'),wageY:num('c_wagey'),prop:num('c_prop'),mgmt:num('c_mgmt'),mktg:num('c_mktg'),other:num('c_other'),rep:num('c_rep'),insur:num('c_insur'),kangVar:num('c_kangvar')},
     prices:{H:num('p_ph'),C:num('p_pc'),Z:num('p_pz'),Y:num('p_py'),under:num('p_under')},
@@ -637,9 +662,8 @@ function readParams(){
     loanRatio:num('p_loanratio'), loanRate:num('p_loanrate'),
     ic1:num('p_ic1'), statusRent:num('p_statusrent'),
     kShang:num('p_kshang'), growth:num('p_growth'), contRate:num('p_contg'),
-    kBare:num('p_bare'),
     jlScale:1.0,
-    area:{H:12209,C:4000,Z:8000,Y:16577},
+    area:{H:A_HOTEL,C:A_CONF,Z:A_ZB,Y:A_YLH_SALE},
     landUnit:{H:1.2,C:1.2,Z:1.2,Y:1.2},
   };
 }
@@ -752,7 +776,7 @@ function recalc(){
   const anySold=Object.values(P.sold).some(v=>v);
   const rec=recommend(P);
   const best=rec.best, hold=rec.hold;
-  const soldNames={H:'酒店',C:'会议中心',Z:'细胞总部',Y:'银龄汇'};
+  const soldNames={H:'酒店',C:'会议中心',Z:'细胞总部',Y:'商业商场'};
   // KPI（单 Ic）
   $('k_firr').textContent=fmtP(R.firr);
   $('k_firr').className='v '+(R.firr>=P.ic1?'pass':'fail');
@@ -763,31 +787,47 @@ function recalc(){
   $('k_fnpv1').className='v '+(R.fnpv>=0?'pass':'fail');
   $('k_fnpv1_s').textContent='按 Ic '+fmtP(P.ic1,1)+' 折现（正＝赚 负＝亏）';
 
+  // 车位与地下室（按配建指标由地上面积活算，联动显示）
+  $('v_ug').textContent=fmt(P.under.area);
+  $('v_parkn').textContent=fmt(P.park);
+  $('v_parkg').textContent=fmt(P.parkGround);
+  $('v_parku').textContent=fmt(P.parkUnder);
+  $('m_parkn').textContent=fmt(P.park);
+  $('v_share').textContent=fmt(P.under.area)+'÷'+fmt(GFA_TOTAL)+'≈'+(P.under.area/GFA_TOTAL*100).toFixed(1)+'%';
+  $('v_underland').textContent=fmt(P.underLand);
+  // 国际医疗医院经营账联动
+  $('m_medarea').textContent=fmt(A_MED);
+  $('m_medbase_amt').textContent=fmt(P.rent.medBase);
+  $('m_medstart').textContent=MED_SHARE_START;
+  $('m_medrev').textContent=fmt(MED_BASE*MED_MULT*MED_BEDS);
+  $('m_medprofit').textContent=fmt(P.rent.medProfit);
+  $('m_medshare_amt').textContent=fmt(P.rent.medProfit*MED_SHARE_PCT);
+
   // 出售安排卡：售价下方成本构成参考（楼面地价＋该物业毛坯建安＋随售地下摊，逐物业单方联动）
   {
     const landFM=12000;   // 补差后全额楼面地价（商服 1.2 万/㎡，与补缴口径一致）
-    const underSharePer=P.prices.under*21920/78286;   // 每㎡地上建面分摊的随售地下作价
+    const underSharePer=P.prices.under*P.under.area/GFA_TOTAL;   // 每㎡地上建面分摊的随售地下作价
     // 各候选自己的地上单方造价（会议中心在酒店楼内，与酒店同单方）
-    const unitUp={H:P.units.hotel.up,C:P.units.hotel.up,Z:P.units.zb.up,Y:P.units.ylh.up};
+    const unitUp={H:P.units.hotel.up,C:P.units.conf.up,Z:P.units.zb.up,Y:P.units.ylh.up};
     const priceRefs={H:'p_ph',C:'p_pc',Z:'p_pz',Y:'p_py'};
     const priceIds={H:'ref_ph',C:'ref_pc',Z:'ref_pz',Y:'ref_py'};
-    const unitNames={H:'酒店楼（含会议）',C:'酒店楼（含会议）',Z:'细胞总部',Y:'银龄汇'};
+    const unitNames={H:'酒店',C:'学术会议中心',Z:'细胞总部',Y:'商业商场'};
     for(const u of ['H','C','Z','Y']){
       const price=parseFloat($(priceRefs[u]).value);
-      const bldBare=unitUp[u]*P.kBare;
+      const bldBare=unitUp[u];
       const ref=landFM+bldBare+underSharePer;
-      const micro=Math.round(ref*1.05/500)*500;   // 微利定价＝成本×1.05（取整到 500 元档）
+      const micro=Math.round(ref*1.10/500)*500;   // 加成定价＝成本×1.10（取整到 500 元档）
       const prem=price-ref;
       const pct=(prem/ref*100).toFixed(0);
-      $(priceIds[u]).innerHTML=`成本构成（${unitNames[u]}单方 ${fmt(unitUp[u])}×${fmt(P.kBare*100,0)}%）：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>；微利定价＝成本×1.05≈ <b style="color:#946200">${fmt(micro)} 元/㎡</b>（当前默认）${prem>=0?`，较成本溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡（＋${pct}%）</b>`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
+      $(priceIds[u]).innerHTML=`成本构成（${unitNames[u]}单方 ${fmt(unitUp[u])}）：楼面地价 ${fmt(landFM)} ＋ 毛坯建安 ${fmt(bldBare)} ＋ 随售地下分摊 ${fmt(underSharePer)} ≈ <b>${fmt(ref)} 元/㎡</b>；加成 10% 定价＝成本×1.10≈ <b style="color:#946200">${fmt(micro)} 元/㎡</b>（当前默认）${prem>=0?`，较成本溢价 <b style="color:#166b45">${fmt(prem)} 元/㎡（＋${pct}%）</b>`:`（当前售价低于成本参考 <b style="color:#a93226">${fmt(-prem)} 元/㎡</b>）`}`;
     }
   }
 
   // 补地价摘要（出售安排卡）
   const soldList=['H','C','Z','Y'].filter(u=>P.sold[u]);
   if(soldList.length){
-    const GFA=78286, UGA=21920, shr=UGA/GFA;
-    const rows=soldList.map(u=>{const a=P.area[u];const t=a*P.landUnit[u]*(1-P.kShang);return `${{H:'酒店',C:'会议中心',Z:'总部',Y:'银龄汇'}[u]} ${fmt(a)}㎡ × ${fmt(P.landUnit[u],1)}万/㎡ × ${(1-P.kShang).toFixed(2)} ＝ <b>${fmt(t)} 万</b>`;}).join('；');
+    const GFA=GFA_TOTAL, UGA=P.under.area, shr=UGA/GFA;
+    const rows=soldList.map(u=>{const a=P.area[u];const t=a*P.landUnit[u]*(1-P.kShang);return `${{H:'酒店',C:'会议中心',Z:'总部',Y:'商业商场'}[u]} ${fmt(a)}㎡ × ${fmt(P.landUnit[u],1)}万/㎡ × ${(1-P.kShang).toFixed(2)} ＝ <b>${fmt(t)} 万</b>`;}).join('；');
     const undArea=soldList.reduce((s,u)=>s+P.area[u],0)*shr;
     const undVal=undArea*P.prices.under/10000;
     $('topup_summary').innerHTML=`出售前须补缴土地出让金差额：${rows}，合计 <b style="color:#b3261e">${fmt(R.topup)} 万</b>（从出售价款中扣缴）<br>随售地下室：${fmt(undArea,0)}㎡（地上出售面积 × ${fmt(shr*100,0)}%）× ${fmt(P.prices.under)} 元/㎡ ＝ <b>${fmt(undVal)} 万</b>（作价计入出售收入）`;
@@ -796,7 +836,7 @@ function recalc(){
   }
 
   // 投资汇总（参数区底部联动）
-  $('invest_summary').innerHTML=`工程费 <b>${fmt(IV.S)}</b>（六业态单方×面积）＋ 地价 <b>${fmt(P.land)}</b> ＋ 二类费 <b>${fmt(IV.part2Total)}</b>（11 项，管理费 ${fmt(IV.mgmt)}）＋ 预备费 <b>${fmt(IV.cont)}</b> ＝ 建设投资 <b>${fmt(IV.buildInvest)}</b>；＋ 建设期利息 ${fmt(R.idcT)} ＋ 铺底流动资金 ${fmt(R.wc)} ＝ <b>总投资 ${fmt(IV.buildInvest+R.idcT+R.wc)}</b> 万元`;
+  $('invest_summary').innerHTML=`工程费 <b>${fmt(IV.S)}</b>（各业态单方×面积）＋ 地价 <b>${fmt(P.land+P.underLand)}</b>（地上 ${fmt(P.land)}＋地下 ${fmt(P.underLand)}）＋ 二类费 <b>${fmt(IV.part2Total)}</b>（11 项，管理费 ${fmt(IV.mgmt)}）＋ 预备费 <b>${fmt(IV.cont)}</b> ＝ 建设投资 <b>${fmt(IV.buildInvest)}</b>；＋ 建设期利息 ${fmt(R.idcT)} ＋ 铺底流动资金 ${fmt(R.wc)} ＝ <b>总投资 ${fmt(IV.buildInvest+R.idcT+R.wc)}</b> 万元`;
 
   // 推荐卡
   const bsKeys=Object.keys(best.sold).filter(u=>best.sold[u]);
@@ -836,7 +876,7 @@ function recalc(){
   $('scen_note').innerHTML=`对比结论：卖房盘活方案与维持现状收租相比，财务净现值${R.fnpv-s0a_npv>=0?'多':'少'} <b>${fmt(Math.abs(R.fnpv-s0a_npv))}</b> 万元；与全部自持相比，内部收益率${R.firr-rHold.firr>=0?'高':'低'} ${Math.abs((R.firr-rHold.firr)*100).toFixed(2)} 个百分点。<br>说明：现状收租按机会成本口径考虑（不开发则每年租金归业主）。地价按出让环节实缴金额计入投资；补缴差额在出售当年流出。`;
 
   // 二、组合矩阵（单Ic）
-  const names={H:'酒店',C:'会议中心',Z:'总部',Y:'银龄汇'};
+  const names={H:'酒店',C:'会议中心',Z:'总部',Y:'商业商场'};
   let t2='<tr><th class="l">出售组合</th><th>地上面积（㎡）</th><th>全投资内部收益率</th><th>资本金内部收益率</th><th>财务净现值（万元）</th><th>净回款（万元）</th><th>回收期（年）</th></tr>';
   for(const c of rec.combos){
     const nm=Object.keys(c.sold).filter(u=>c.sold[u]).map(u=>names[u]);
@@ -855,7 +895,7 @@ function recalc(){
     t3+=`<tr><td class="l">出售毛收入合计（地上＋随售地下）</td><td>${fmt(R.saleGross)} 万</td></tr>`;
     const premTotal=R.saleGrossUp+R.saleGrossUnder-R.saleCost;
     t3+=`<tr><td class="l">出售账面成本（毛坯口径：地价＋建安＋随售地下）</td><td>−${fmt(R.saleCost)} 万</td></tr>`;
-    t3+=`<tr><td class="l">出售溢价（毛收入−账面成本）</td><td class="${premTotal>=0?'pos':'neg'}">${premTotal>=0?'+':''}${fmt(premTotal)} 万${R.saleCostFull>0?`（毛坯交付较精装省投资 ${fmt(R.saveTotal)} 万）`:''}</td></tr>`;
+    t3+=`<tr><td class="l">出售溢价（毛收入−账面成本）</td><td class="${premTotal>=0?'pos':'neg'}">${premTotal>=0?'+':''}${fmt(premTotal)} 万</td></tr>`;
     t3+=`<tr><td class="l">土地增值税</td><td>−${fmt(R.lat)} 万</td></tr>`;
     t3+=`<tr><td class="l">补缴土地出让金差额</td><td>−${fmt(R.topup)} 万</td></tr>`;
     t3+=`<tr><td class="l">出售增值税</td><td>−${fmt(R.saleGross*0.09)} 万</td></tr>`;
@@ -914,19 +954,19 @@ function recalc(){
   }
   t6+='</table><div class="mini">说明：边际中性售价＝卖与不卖收益率恰好打平时的售价，低于这个价格出售就不如不出售。</div>';
   $('t_crit').innerHTML=t6;
-  // 地价敏感性（单Ic）
-  let t7='<tr><th>建设用地费（万元）</th><th>全投资内部收益率</th><th>资本金内部收益率</th><th>财务净现值（万元）</th></tr>';
+  // 地价敏感性（单Ic；扫地上实缴地价，地下用地费按地下面积另计）
+  let t7='<tr><th>地上建设用地费（万元）</th><th>全投资内部收益率</th><th>资本金内部收益率</th><th>财务净现值（万元）</th></tr>';
   for(const land of [50000,60000,P.land,70000,80000,90000]){
     const rr=runModel({...P,sold:{H:false,C:false,Z:false,Y:false},land});
     t7+=`<tr${Math.abs(land-P.land)<1?' style="background:#eef4fa"':''}><td>${fmt(land)}</td><td class="${rr.firr>=P.ic1?'pass':'fail'}">${fmtP(rr.firr)}</td><td>${fmtP(rr.eqIrr)}</td><td>${fmt(rr.fnpv)}</td></tr>`;
   }
-  t7+=`<tr><td colspan="4" class="mini" style="text-align:left">当前地价 ${fmt(P.land)} 万元。地价每降低 5,000 万元，内部收益率约提高 0.2 个百分点。</td></tr>`;
+  t7+=`<tr><td colspan="4" class="mini" style="text-align:left">当前地上地价 ${fmt(P.land)} 万元，另有地下用地费 ${fmt(P.underLand)} 万元（随地下室面积联动）。地上地价每降低 5,000 万元，内部收益率约提高 0.2 个百分点。</td></tr>`;
   $('t_land').innerHTML=t7;
 
   // ================= 看板渲染（单Ic） =================
   $('b_invest').textContent=fmt(IV.buildInvest);
-  const revFull=(P.sold.Y?0:P.units.ylh.area*P.rent.ylh/10000)+P.units.cg.area*P.rent.cg/10000+655*P.rent.park/10000
-    +(P.sold.H?0:P.rent.hotel)+(P.sold.C?0:P.rent.conf)+(P.rent.medBase+P.rent.medShare)+P.rent.kang*12*100
+  const revFull=(P.sold.Y?A_SELF:A_YLH)*P.rent.ylh/10000+P.units.cg.area*P.rent.cg/10000+P.park*P.rent.park/10000
+    +(P.sold.H?0:P.rent.hotel)+(P.sold.C?0:P.rent.conf)+P.rent.medBase+P.rent.medShareInc+P.rent.kang*12*100
     +(!P.sold.Z&&P.hqRentOn?P.units.zb.area*P.rent.hq/10000:0);
   $('b_revfull').textContent=fmt(revFull);
   $('b_net').textContent=fmt(R.netProceeds);
@@ -944,7 +984,7 @@ function recalc(){
   }
   cb+=`<div class="brow"><div class="nm" style="color:#b3261e;font-weight:700">基准收益率 ${fmtP(P.ic1,1)}</div><div class="tk"><div style="width:${(P.ic1/comboMax)*100}%;border-left:2.5px dashed #b3261e;height:20px;position:relative;left:${(P.ic1/comboMax)*100-0.1}%"></div></div><div class="vv" style="color:#b3261e">达标线</div></div>`;
   $('b_combo').innerHTML=cb;
-  $('b_combo_note').innerHTML=`按全投资内部收益率排序，绿色＝达到基准收益率，红色＝未达到。右侧数字＝该组合第 4 年的净回款（万元）。<b>勾得越多收益率越低</b>，因为酒店、会议中心、银龄汇自己经营的年回报远高于一次性卖断。`;
+  $('b_combo_note').innerHTML=`按全投资内部收益率排序，绿色＝达到基准收益率，红色＝未达到。右侧数字＝该组合第 4 年的净回款（万元）。<b>勾得越多收益率越低</b>，因为酒店、会议中心、商业商场自己经营的年回报远高于一次性卖断。`;
   // 仪表盘
   const loG=P.ic1-0.02, hiG=P.ic1+0.02;
   const pos=Math.max(0,Math.min(1,(R.firr-loG)/(hiG-loG)))*100;
@@ -963,9 +1003,9 @@ function recalc(){
   $('b_verdict').innerHTML=v;
   // 附：直观解释（酒店委托运营分成）
   $('ex_hotel_rev').textContent=fmt(P.rent.hotel);
-  $('ex_hotel_per').textContent=fmt(P.rent.hotel*10000/12209,0);
+  $('ex_hotel_per').textContent=fmt(P.rent.hotel*10000/A_HOTEL,0);
   $('ex_price').textContent=fmt(P.prices.H);
-  $('ex_ratio').textContent=(P.rent.hotel*10000/12209/P.prices.H*100).toFixed(1);
+  $('ex_ratio').textContent=(P.rent.hotel*10000/A_HOTEL/P.prices.H*100).toFixed(1);
   const fbar=Math.min(100,(R.firr/0.05)*100);
   $('ex_firr_bar').style.width=fbar+'%';
   $('ex_firr_cap').textContent=fmtP(R.firr);
@@ -974,18 +1014,18 @@ function recalc(){
 
 // ================= 绑定 v4 =================
 const SLIDERS=[
-  ['u_med','v_u_med'],['u_hotel','v_u_hotel'],['u_ylh','v_u_ylh'],['u_cg','v_u_cg'],['u_zb','v_u_zb'],['u_kang','v_u_kang'],
+  ['u_med','v_u_med'],['u_hotel','v_u_hotel'],['u_conf','v_u_conf'],['u_ylh','v_u_ylh'],['u_cg','v_u_cg'],['u_zb','v_u_zb'],['u_kang','v_u_kang'],
   ['p_land','v_land'],['p_ph','v_ph'],['p_pc','v_pc'],['p_pz','v_pz'],['p_py','v_py'],
   ['r_cgrent','v_r_cgrent'],['r_ylhrent','v_r_ylhrent'],['r_hqrent2','v_r_hqrent2'],['r_parkfee','v_r_parkfee'],
   ['r_hotelrev','v_r_hotelrev'],['r_confrev','v_r_confrev'],['r_medbase','v_r_medbase'],['r_medshare','v_r_medshare'],['r_kangfee','v_r_kangfee'],
   ['load1','v_load1',true],['load2','v_load2',true],['load3','v_load3',true],
   ['c_wagepp','v_c_wagepp'],['c_wagey','v_c_wagey'],['c_prop','v_c_prop',true],['c_mgmt','v_c_mgmt',true],['c_mktg','v_c_mktg',true],['c_other','v_c_other',true],['c_rep','v_c_rep',true],['c_insur','v_c_insur',true],['c_kangvar','v_c_kangvar',true],
   ['p_loanratio','v_loanratio',true],['p_loanrate','v_loanrate',true],['p_ic1','v_ic1',true],['p_statusrent','v_statusrent'],
-  ['u_under','v_u_under'],['p_under','v_p_under'],['p_bare','v_bare',true],
+  ['u_under','v_u_under'],['p_under','v_p_under'],
 ];
 for(const [sid,lid,isPct] of SLIDERS){
   const s=$(sid);
-  const upd=()=>{const v=parseFloat(s.value);$(lid).textContent=isPct?(v*100).toFixed(1)+'%':fmt(v);};
+  const upd=()=>{const v=parseFloat(s.value);$(lid).textContent=isPct?+((v*100).toFixed(2))+'%':fmt(v);};
   s.addEventListener('input',()=>{upd();recalc();});
   upd();
 }
